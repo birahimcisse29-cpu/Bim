@@ -583,3 +583,70 @@ champ.previousElementSibling.textContent = "Code secret propriétaire";
 document.getElementById("generatedKeysList").innerHTML = "";
 initTrial();
 </script>
+<script>
+function propre(t) {
+  return String(t ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+}
+
+async function renderSection(section) {
+  const zone = document.getElementById("list-" + section);
+  try {
+    const items = await sb("lister", { p_section: section });
+    zone.innerHTML = items.length ? items.map(it => `
+      <div class="item-box" id="${it.id}">
+        ${it.img ? "<img alt='' src='" + propre(it.img) + "'>" : ""}
+        <strong>${propre(it.title)}</strong><br>
+        <span>Par : ${propre(it.shop)}</span> — <strong>${propre(it.price)} €</strong>
+        <p>${propre(it.description)}</p>
+        <button class="btn btn-secondary" onclick="shareLink('${it.id}')">Copier le lien de partage</button>
+      </div>`).join("") : "<p>Aucune publication pour l'instant.</p>";
+  } catch (e) {
+    zone.innerHTML = "<p>Chargement impossible. Rechargez la page.</p>";
+  }
+}
+
+async function readImage(section) {
+  if (section !== "boutiques") return "";
+  const fichier = document.getElementById("b-file").files[0];
+  if (!fichier) return document.getElementById("b-imgurl").value.trim();
+  const image = await createImageBitmap(fichier);
+  const echelle = Math.min(1, 500 / Math.max(image.width, image.height));
+  const c = document.createElement("canvas");
+  c.width = image.width * echelle;
+  c.height = image.height * echelle;
+  c.getContext("2d").drawImage(image, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.6);
+}
+
+async function addItem(e, section) {
+  e.preventDefault();
+  const formulaire = e.target;
+  const p = section[0] + "-";
+  const val = n => document.getElementById(p + n).value.trim();
+  try {
+    await sb("publier", {
+      p_appareil: appareil(), p_section: section,
+      p_shop: val("shop"), p_title: val("title"),
+      p_price: Number(val("price")), p_desc: val("desc"),
+      p_img: await readImage(section)
+    });
+    formulaire.reset();
+    alert("Publication en ligne !");
+    renderSection(section);
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+["boutiques", "livreurs", "services", "emploi"].forEach(async section => {
+  await renderSection(section);
+  const cible = document.getElementById(location.hash.slice(1));
+  if (cible && cible.closest("#tab-" + section)) {
+    showTab(section, document.querySelector("nav button[onclick*=" + section + "]"));
+    cible.scrollIntoView();
+  } else {
+    showTab(document.querySelector("nav button.active").getAttribute("onclick").split("'")[1],
+      document.querySelector("nav button.active"));
+  }
+});
+</script>
