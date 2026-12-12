@@ -464,7 +464,7 @@
       }
       container.innerHTML = items.map(it => `
         <div class="item-box" id="${it.id}">
-          ${it.img ? <img src="${it.img}" alt="${it.title}" /> : ""}
+          ${it.img ? `<img src="${it.img}" alt="${it.title}" /> `: ""}
           <strong>${it.title}</strong><br />
           <span>Par : ${it.shop}</span> — <strong>${it.price} €</strong>
           <p style="margin:8px 0;font-size:0.9rem;color:#475569;">${it.desc || ""}</p>
