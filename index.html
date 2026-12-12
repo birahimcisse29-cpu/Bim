@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ma Plateforme — Boutiques, Livreurs, Services & Emploi</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #16181d;
+      --muted: #5b6270;
+      --primary: #1d4ed8;
+      --whatsapp: #16a34a;
+      --danger: #dc2626;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    .status-bar {
+      font-size: 0.9rem;
+      background: rgba(255,255,255,0.12);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 20px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+    nav button {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    nav button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    main {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    label { display: block; font-size: 0.9rem; font-weight: bold; margin-top: 10px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    button.btn {
+      margin-top: 12px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.btn-wa {
+      background: var(--whatsapp);
+      text-decoration: none;
+      display: inline-block;
+    }
+    button.btn-secondary {
+      background: #334155;
+    }
+    .item-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fafafa;
+    }
+    .item-box img {
+      width: 100%;
+      max-height: 170px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .lock-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 16px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+    }
+    .invoice-preview {
+      border: 2px solid #0f172a;
+      padding: 20px;
+      border-radius: 10px;
+      background: #fff;
+      margin-top: 16px;
+    }
+    .code-badge {
+      display: inline-block;
+      background: #e2e8f0;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-weight: bold;
+      margin: 4px 4px 4px 0;
+    }
+    @media print {
+      header, nav, .no-print { display: none !important; }
+      body { background: #fff; }
+      .invoice-preview { border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Ma Plateforme — Boutiques, Livreurs, Services & Emploi</h1>
+    <div class="status-bar" id="accessStatus">Chargement...</div>
+  </header>
+
+  <nav class="no-print">
+    <button class="active" onclick="showTab('boutiques', this)">Boutiques & Produits</button>
+    <button onclick="showTab('factures', this)">Factures (Imprimer / PDF)</button>
+    <button onclick="showTab('livreurs', this)">Livreurs</button>
+    <button onclick="showTab('services', this)">Services & Bricolage</button>
+    <button onclick="showTab('emploi', this)">Emploi & Recruteurs</button>
+    <button onclick="showTab('abonnement', this)">Abonnement (10 €) & Clé</button>
+    <button onclick="showTab('admin', this)">Admin Clés (Propriétaire)</button>
+  </nav>
+
+  <main>
+    <div id="lockScreen" class="lock-banner" style="display:none;">
+      <h3>Essai de 15 jours terminé</h3>
+      <p>Pour continuer à publier et utiliser la plateforme, l'abonnement est de <strong>10 € par mois</strong>.</p>
+      <a class="btn btn-wa" href="https://wa.me/32465332804?text=Bonjour%2C%20je%20souhaite%20payer%2010%20euros%20pour%20mon%20abonnement%20d%27un%20mois." target="_blank">
+        Payer 10 € sur WhatsApp (04 65 33 28 04)
+      </a>
+      <div style="margin-top:12px;">
+        <label>Entrer votre clé d'accès reçue sur WhatsApp :</label>
+        <input type="text" id="unlockKeyInput" placeholder="Ex : MOIS-2026-ABCD" />
+        <button class="btn" onclick="activateKey()">Activer ma clé (30 jours)</button>
+      </div>
+    </div>
+
+    <!-- BOUTIQUES -->
+    <section id="tab-boutiques" class="card">
+      <h2>Boutiques & Produits</h2>
+      <p>Chaque boutique ou vendeur peut ajouter un produit avec sa photo et partager son lien direct.</p>
+      <form onsubmit="addItem(event, 'boutiques')">
+        <label>Nom de la boutique / commerçant</label>
+        <input type="text" id="b-shop" required placeholder="Ex : Chez Aminata" />
+        <label>Nom du produit</label>
+        <input type="text" id="b-title" required placeholder="Ex : Sac en cuir artisanal" />
+        <label>Prix (€)</label>
+        <input type="number" id="b-price" step="0.01" required placeholder="Ex : 35" />
+        <label>Photo du produit (fichier image ou lien)</label>
+        <input type="file" id="b-file" accept="image/*" />
+        <input type="url" id="b-imgurl" placeholder="Ou collez un lien d'image https://..." />
+        <label>Description</label>
+        <textarea id="b-desc" rows="2" placeholder="Détails du produit, livraison, contact..."></textarea>
+        <button class="btn" type="submit">Ajouter le produit</button>
+      </form>
+      <div class="grid" id="list-boutiques" style="margin-top:18px;"></div>
+    </section>
+
+    <!-- FACTURES -->
+    <section id="tab-factures" class="card" style="display:none;">
+      <h2>Créer une facture client</h2>
+      <p>Générez une facture propre, puis cliquez sur <strong>Imprimer / Enregistrer en PDF</strong>.</p>
+      <div class="grid">
+        <div>
+          <label>Nom de votre boutique / entreprise</label>
+          <input type="text" id="inv-biz" value="Ma Boutique" />
+          <label>Vos coordonnées / téléphone</label>
+          <input type="text" id="inv-contact" value="04 65 33 28 04" />
+        </div>
+        <div>
+          <label>Nom du client</label>
+          <input type="text" id="inv-client" placeholder="Ex : Jean Dupont" />
+          <label>Numéro de facture</label>
+          <input type="text" id="inv-num" value="FAC-001" />
+        </div>
+      </div>
+      <div class="grid">
+        <div>
+          <label>Article / Prestation</label>
+          <input type="text" id="inv-item" placeholder="Ex : Commande produits" />
+        </div>
+        <div>
+          <label>Quantité</label>
+          <input type="number" id="inv-qty" value="1" min="1" />
+        </div>
+        <div>
+          <label>Prix unitaire (€)</label>
+          <input type="number" id="inv-unit" value="50" step="0.01" />
+        </div>
+      </div>
+      <button class="btn no-print" onclick="renderInvoice()">Mettre à jour la facture</button>
+      <button class="btn btn-secondary no-print" onclick="window.print()">Imprimer / Télécharger PDF</button>
+
+      <div id="invoiceOutput" class="invoice-preview"></div>
+    </section>
+
+    <!-- LIVREURS -->
+    <section id="tab-livreurs" class="card">
+      <h2>Livreurs</h2>
+      <p>Présentez votre activité de livraison : moyen de transport, zones, tarifs et fonctionnement.</p>
+      <form onsubmit="addItem(event, 'livreurs')">
+        <label>Nom du livreur / équipe</label>
+        <input type="text" id="l-shop" required placeholder="Ex : Express Livraison" />
+        <label>Titre de présentation</label>
+        <input type="text" id="l-title" required placeholder="Ex : Livraison rapide en scooter et voiture" />
+        <label>Tarif de base (€)</label>
+        <input type="number" id="l-price" step="0.01" required placeholder="Ex : 5" />
+        <label>Comment vous fonctionnez (zones, horaires, matériel)</label>
+        <textarea id="l-desc" rows="3" placeholder="Ex : Sac isotherme, paiement à la livraison ou mobile, disponible 7j/7..."></textarea>
+        <button class="btn" type="submit">Publier mon profil livreur</button>
+      </form>
+      <div class="grid" id="list-livreurs" style="margin-top:18px;"></div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="tab-services" class="card">
+      <h2>Services & Bricolage</h2>
+      <p>Proposez vos services : plomberie, électricité, montage de meubles, nettoyage, dépannage...</p>
+      <form onsubmit="addItem(event, 'services')">
+        <label>Nom du prestataire</label>
+        <input type="text" id="s-shop" required placeholder="Ex : Karim Bricolage" />
+        <label>Service proposé</label>
+        <input type="text" id="s-title" required placeholder="Ex : Montage meubles, pose tringles et réparations" />
+        <label>Tarif indicatif (€ / heure ou forfait)</label>
+        <input type="number" id="s-price" step="0.01" required placeholder="Ex : 25" />
+        <label>Détails du service et zone d'intervention</label>
+        <textarea id="s-desc" rows="2" placeholder="Ex : Intervention rapide, outils fournis, devis clair..."></textarea>
+        <button class="btn" type="submit">Publier mon service</button>
+      </form>
+      <div class="grid" id="list-services" style="margin-top:18px;"></div>
+    </section>
+
+    <!-- EMPLOI -->
+    <section id="tab-emploi" class="card">
+      <h2>Emploi & Recruteurs</h2>
+      <p>Espace pour les personnes qui cherchent un travail et pour les recruteurs qui publient des offres.</p>
+      <form onsubmit="addItem(event, 'emploi')">
+        <label>Vous êtes</label>
+        <select id="e-shop">
+          <option value="Candidat (cherche un emploi)">Candidat (cherche un emploi)</option>
+          <option value="Recruteur (propose un poste)">Recruteur (propose un poste)</option>
+        </select>
+        <label>Poste recherché ou proposé</label>
+        <input type="text" id="e-title" required placeholder="Ex : Vendeur en boutique / Préparateur de commandes" />
+        <label>Prétention ou salaire indicatif (€)</label>
+        <input type="number" id="e-price" step="0.01" required placeholder="Ex : 1500" />
+        <label>Expérience, disponibilités ou détails du poste</label>
+        <textarea id="e-desc" rows="2" placeholder="Ex : Disponible tout de suite, sérieux, permis B..."></textarea>
+        <button class="btn" type="submit">Publier l'annonce</button>
+      </form>
+      <div class="grid" id="list-emploi" style="margin-top:18px;"></div>
+    </section>
+
+    <!-- ABONNEMENT -->
+    <section id="tab-abonnement" class="card">
+      <h2>Abonnement (15 jours gratuits, puis 10 € / mois)</h2>
+      <p>Chaque utilisateur profite de <strong>15 jours gratuits</strong>. Ensuite, l'accès coûte <strong>10 € par mois</strong>.</p>
+      <p>Pour payer les 10 €, contactez directement l'administrateur sur WhatsApp au <strong>04 65 33 28 04</strong> afin de recevoir votre clé d'accès d'un mois.</p>
+      <a class="btn btn-wa" href="https://wa.me/32465332804?text=Bonjour%2C%20je%20veux%20payer%2010%20euros%20pour%20activer%20mon%20acces%20d%27un%20mois." target="_blank">
+        Contacter sur WhatsApp (04 65 33 28 04)
+      </a>
+      <div style="margin-top:16px;">
+        <label>Saisir votre clé d'accès (30 jours)</label>
+        <input type="text" id="subKeyInput" placeholder="Collez ici la clé reçue sur WhatsApp" />
+        <button class="btn" onclick="activateFromSubTab()">Valider ma clé</button>
+      </div>
+    </section>
+
+    <!-- ADMIN CLES -->
+    <section id="tab-admin" class="card">
+      <h2>Espace Propriétaire — Générer des clés d'accès (30 jours)</h2>
+      <p>Après réception des <strong>10 €</strong> sur WhatsApp (04 65 33 28 04), générez une clé ici et envoyez-la au client.</p>
+      <label>Code secret propriétaire (par défaut : ADMIN2026)</label>
+      <input type="password" id="adminPass" placeholder="Entrez ADMIN2026" />
+      <button class="btn" onclick="generateAccessKey()">Générer une nouvelle clé 30 jours</button>
+      <div id="generatedKeysList" style="margin-top:14px;"></div>
+    </section>
+  </main>
+
+  <script>
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const TRIAL_DAYS = 15;
+    const ADMIN_SECRET = "ADMIN2026";
+
+    function initTrial() {
+      let firstVisit = localStorage.getItem("firstVisitTs");
+      if (!firstVisit) {
+        firstVisit = String(Date.now());
+        localStorage.setItem("firstVisitTs", firstVisit);
+      }
+      const validUntil = Number(localStorage.getItem("subscriptionValidUntil") || 0);
+      const now = Date.now();
+      const trialEnd = Number(firstVisit) + TRIAL_DAYS * DAY_MS;
+
+      const statusEl = document.getElementById("accessStatus");
+      const lockEl = document.getElementById("lockScreen");
+
+      if (validUntil > now) {
+        const daysLeft = Math.ceil((validUntil - now) / DAY_MS);
+        statusEl.textContent = "Abonnement actif : " + daysLeft + " jour(s) restant(s)";
+        lockEl.style.display = "none";
+      } else if (now <= trialEnd) {
+        const trialLeft = Math.ceil((trialEnd - now) / DAY_MS);
+        statusEl.textContent = "Essai gratuit : " + trialLeft + " jour(s) restant(s)";
+        lockEl.style.display = "none";
+      } else {
+        statusEl.textContent = "Essai expiré — 10 € / mois requis";
+        lockEl.style.display = "block";
+      }
+    }
+
+    function generateAccessKey() {
+      const pass = document.getElementById("adminPass").value;
+      if (pass !== ADMIN_SECRET) {
+        alert("Code propriétaire incorrect.");
+        return;
+      }
+      const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+      const newKey = "VIP30-" + rand;
+      const keys = JSON.parse(localStorage.getItem("issuedKeys") || "[]");
+      keys.unshift({ key: newKey, used: false, createdAt: new Date().toLocaleDateString("fr-FR") });
+      localStorage.setItem("issuedKeys", JSON.stringify(keys));
+      renderKeys();
+    }
+
+    function renderKeys() {
+      const keys = JSON.parse(localStorage.getItem("issuedKeys") || "[]");
+      const box = document.getElementById("generatedKeysList");
+      if (!keys.length) {
+        box.innerHTML = "<p>Aucune clé générée pour le moment.</p>";
+        return;
+      }
+      box.innerHTML = keys.map(k =>
+        <span class="code-badge">${k.key} (${k.used ? "Utilisée" : "Disponible"} — ${k.createdAt})</span>
+      ).join("");
+    }
+
+    function applyKey(rawKey) {
+      const clean = (rawKey || "").trim().toUpperCase();
+      if (!clean) {
+        alert("Veuillez entrer une clé.");
+        return;
+      }
+      const keys = JSON.parse(localStorage.getItem("issuedKeys") || "[]");
+      const match = keys.find(k => k.key === clean && !k.used);
+      if (!match) {
+        alert("Clé invalide ou déjà utilisée.");
+        return;
+      }
+      match.used = true;
+      localStorage.setItem("issuedKeys", JSON.stringify(keys));
+      const newExpiry = Date.now() + 30 * DAY_MS;
+      localStorage.setItem("subscriptionValidUntil", String(newExpiry));
+      alert("Clé activée ! Votre accès est ouvert pour 30 jours.");
+      initTrial();
+      renderKeys();
+    }
+
+    function activateKey() {
+      applyKey(document.getElementById("unlockKeyInput").value);
+    }
+
+    function activateFromSubTab() {
+      applyKey(document.getElementById("subKeyInput").value);
+    }
+
+    function showTab(tabName, btn) {
+      document.querySelectorAll("main > section").forEach(sec => sec.style.display = "none");
+      document.getElementById("tab-" + tabName).style.display = "block";
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      if (tabName === "factures") renderInvoice();
+    }
+
+    function readImage(section) {
+      return new Promise(resolve => {
+        if (section !== "boutiques") return resolve("");
+        const fileInput = document.getElementById("b-file");
+        const urlInput = document.getElementById("b-imgurl").value.trim();
+        if (fileInput && fileInput.files && fileInput.files[0]) {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(fileInput.files[0]);
+        } else {
+          resolve(urlInput);
+        }
+      });
+    }
+
+    async function addItem(e, section) {
+      e.preventDefault();
+      const prefix = section[0];
+      const shop = document.getElementById(prefix + "-shop").value.trim();
+      const title = document.getElementById(prefix + "-title").value.trim();
+      const price = document.getElementById(prefix + "-price").value.trim();
+      const desc = document.getElementById(prefix + "-desc").value.trim();
+      const img = await readImage(section);
+      const id = section + "-" + Date.now();
+
+      const items = JSON.parse(localStorage.getItem("data_" + section) || "[]");
+      items.unshift({ id, shop, title, price, desc, img });
+      localStorage.setItem("data_" + section, JSON.stringify(items));
+      e.target.reset();
+      renderSection(section);
+    }
+
+    function shareLink(id) {
+      const shareUrl = window.location.href.split("#")[0] + "#" + id;
+      navigator.clipboard?.writeText(shareUrl);
+      prompt("Lien de partage de cet utilisateur :", shareUrl);
+    }
+
+    function renderSection(section) {
+      const items = JSON.parse(localStorage.getItem("data_" + section) || "[]");
+      const container = document.getElementById("list-" + section);
+      if (!items.length) {
+        container.innerHTML = "<p>Aucune publication pour l'instant.</p>";
+        return;
+      }
+      container.innerHTML = items.map(it => `
+        <div class="item-box" id="${it.id}">
+          ${it.img ? <img src="${it.img}" alt="${it.title}" /> : ""}
+          <strong>${it.title}</strong><br />
+          <span>Par : ${it.shop}</span> — <strong>${it.price} €</strong>
+          <p style="margin:8px 0;font-size:0.9rem;color:#475569;">${it.desc || ""}</p>
+          <button class="btn btn-secondary" onclick="shareLink('${it.id}')">Copier le lien de partage</button>
+        </div>
+      `).join("");
+    }
+
+    function renderInvoice() {
+      const biz = document.getElementById("inv-biz").value || "Ma Boutique";
+      const contact = document.getElementById("inv-contact").value || "";
+      const client = document.getElementById("inv-client").value || "Client";
+      const num = document.getElementById("inv-num").value || "FAC-001";
+      const item = document.getElementById("inv-item").value || "Article / Service";
+      const qty = Number(document.getElementById("inv-qty").value || 1);
+      const unit = Number(document.getElementById("inv-unit").value || 0);
+      const total = (qty * unit).toFixed(2);
+
+      document.getElementById("invoiceOutput").innerHTML = `
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h3 style="margin:0;">${biz}</h3>
+            <div>${contact}</div>
+          </div>
+          <div style="text-align:right;">
+            <strong>FACTURE ${num}</strong><br />
+            <span>Date : ${new Date().toLocaleDateString("fr-FR")}</span><br />
+            <span>Client : ${client}</span>
+          </div>
+        </div>
+        <hr style="margin:14px 0;" />
+        <p><strong>Désignation :</strong> ${item}</p>
+        <p><strong>Quantité :</strong> ${qty} × ${unit.toFixed(2)} €</p>
+        <h3 style="margin-top:14px;">Total à payer : ${total} €</h3>
+      `;
+    }
+
+    initTrial();
+    renderKeys();
+    ["boutiques", "livreurs", "services", "emploi"].forEach(renderSection);
+    renderInvoice();
+  </script>
+</body>
+</html>
