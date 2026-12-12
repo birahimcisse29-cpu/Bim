@@ -509,3 +509,77 @@
   </script>
 </body>
 </html>
+<script>
+const SB_URL = "https://ipnjyqeiwwspklvotsln.supabase.co";
+const SB_KEY = "sb_publishable_2mB54bHgNt9QTOiPiAUjtQ_Qh9dl0tk";
+
+async function sb(nom, donnees) {
+  const r = await fetch(SB_URL + "/rest/v1/rpc/" + nom, {
+    method: "POST",
+    headers: { apikey: SB_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify(donnees)
+  });
+  const rep = await r.json();
+  if (!r.ok) throw new Error(rep.message);
+  return rep;
+}
+
+function appareil() {
+  let id = localStorage.getItem("appareilId");
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem("appareilId", id);
+  }
+  return id;
+}
+
+async function initTrial() {
+  const statut = document.getElementById("accessStatus");
+  const verrou = document.getElementById("lockScreen");
+  const debut = Number(localStorage.getItem("firstVisitTs")) || Date.now();
+  let fin = 0;
+  try {
+    const d = await sb("statut_acces", { p_appareil: appareil() });
+    if (d) fin = new Date(d).getTime();
+  } catch (e) {
+    console.error(e);
+  }
+  const essai = debut + 15 * 86400000;
+  const now = Date.now();
+  verrou.style.display = "none";
+  if (fin > now) {
+    statut.textContent = "Abonnement actif : " + Math.ceil((fin - now) / 86400000) + " jour(s)";
+  } else if (essai > now) {
+    statut.textContent = "Essai gratuit : " + Math.ceil((essai - now) / 86400000) + " jour(s)";
+  } else {
+    statut.textContent = "Essai expiré — 10 € / mois";
+    verrou.style.display = "block";
+  }
+}
+
+async function generateAccessKey() {
+  try {
+    const cle = await sb("generer_cle", { p_secret: document.getElementById("adminPass").value });
+    document.getElementById("generatedKeysList").innerHTML =
+      '<span class="code-badge">' + cle + '</span>';
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+async function applyKey(cle) {
+  try {
+    await sb("activer_cle", { p_cle: cle, p_appareil: appareil() });
+    alert("Clé activée pour 30 jours !");
+    initTrial();
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+const champ = document.getElementById("adminPass");
+champ.placeholder = "Ton code propriétaire";
+champ.previousElementSibling.textContent = "Code secret propriétaire";
+document.getElementById("generatedKeysList").innerHTML = "";
+initTrial();
+</script>
