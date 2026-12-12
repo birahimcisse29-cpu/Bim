@@ -376,7 +376,7 @@
         return;
       }
       box.innerHTML = keys.map(k =>
-        <span class="code-badge">${k.key} (${k.used ? "Utilisée" : "Disponible"} — ${k.createdAt})</span>
+        `<span class="code-badge">${k.key} (${k.used ? "Utilisée" : "Disponible"} — ${k.createdAt})</span>`
       ).join("");
     }
 
