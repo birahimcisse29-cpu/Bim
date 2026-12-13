@@ -1,652 +1,243 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ma Plateforme — Boutiques, Livreurs, Services & Emploi</title>
-  <style>
-    :root {
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #16181d;
-      --muted: #5b6270;
-      --primary: #1d4ed8;
-      --whatsapp: #16a34a;
-      --danger: #dc2626;
-      --border: #e2e8f0;
-      --radius: 12px;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    header {
-      background: #0f172a;
-      color: #fff;
-      padding: 16px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    header h1 { margin: 0; font-size: 1.2rem; }
-    .status-bar {
-      font-size: 0.9rem;
-      background: rgba(255,255,255,0.12);
-      padding: 8px 12px;
-      border-radius: 8px;
-    }
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 12px 20px;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-    }
-    nav button {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      padding: 10px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    nav button.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    main {
-      max-width: 1000px;
-      margin: 20px auto;
-      padding: 0 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    label { display: block; font-size: 0.9rem; font-weight: bold; margin-top: 10px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px;
-      margin-top: 4px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-    button.btn {
-      margin-top: 12px;
-      padding: 10px 16px;
-      border: none;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button.btn-wa {
-      background: var(--whatsapp);
-      text-decoration: none;
-      display: inline-block;
-    }
-    button.btn-secondary {
-      background: #334155;
-    }
-    .item-box {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      background: #fafafa;
-    }
-    .item-box img {
-      width: 100%;
-      max-height: 170px;
-      object-fit: cover;
-      border-radius: 8px;
-      margin-bottom: 8px;
-    }
-    .lock-banner {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
-      padding: 16px;
-      border-radius: var(--radius);
-      margin-bottom: 18px;
-    }
-    .invoice-preview {
-      border: 2px solid #0f172a;
-      padding: 20px;
-      border-radius: 10px;
-      background: #fff;
-      margin-top: 16px;
-    }
-    .code-badge {
-      display: inline-block;
-      background: #e2e8f0;
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-family: monospace;
-      font-weight: bold;
-      margin: 4px 4px 4px 0;
-    }
-    @media print {
-      header, nav, .no-print { display: none !important; }
-      body { background: #fff; }
-      .invoice-preview { border: none; padding: 0; }
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ma Plateforme — Boutiques, Livreurs, Services & Emploi</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--vert:#0f3d2e;--safran:#ffb000;--fond:#f3f7f4;--encre:#14201b;--wa:#157f41}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.5 system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 10px}
+header{background:var(--vert);color:#fff;padding:26px 18px 22px}
+header h1{font-size:clamp(1.9rem,7vw,3rem);max-width:14em}
+#statut{display:inline-block;background:var(--safran);color:var(--encre);padding:5px 12px;border-radius:20px;font-weight:700;font-size:.9rem}
+.store{height:18px;background:radial-gradient(circle at 50% 0,var(--safran) 17px,transparent 18px) 0 0/36px 18px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;position:sticky;top:0;background:var(--fond);z-index:2}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;background:var(--vert);color:#fff;text-decoration:none;display:inline-block}
+nav button{white-space:nowrap;background:#fff;color:var(--vert);border:2px solid var(--vert)}
+nav button.actif{background:var(--vert);color:#fff}
+.wa{background:var(--wa)}.clair{background:#dfeae3;color:var(--vert)}.rouge{background:#b42318}
+main{max-width:960px;margin:auto;padding:8px 16px 60px}
+section{display:none}section.actif{display:block}
+form,.boite{background:#fff;border-radius:18px;padding:18px;margin-bottom:22px;border-top:6px solid var(--safran)}
+label{display:block;font-weight:700;margin-top:12px}
+input,textarea,select{width:100%;padding:11px;margin-top:4px;border:2px solid #cfdcd4;border-radius:10px;font:inherit}
+form button{margin-top:16px;width:100%}
+:focus-visible{outline:3px solid var(--safran);outline-offset:2px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.fiche{background:#fff;border-radius:16px;overflow:hidden;padding-bottom:14px}
+.fiche>*{margin:8px 14px 0}
+.fiche>.couv{margin:0;width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.prix{font:800 1.4rem 'Bricolage Grotesque',sans-serif;color:var(--vert)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+dialog{width:min(640px,94vw);max-height:90vh;border:0;border-radius:18px;padding:18px}
+dialog::backdrop{background:#0f3d2ecc}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.photos img{width:100%;border-radius:10px;display:block}
+.photos button{width:100%;margin-top:4px;padding:6px}
+#verrou{display:none}
+.facture{border:2px solid var(--encre);border-radius:12px;padding:18px;background:#fff}
+@media print{header,.store,nav,form,.noprint,#verrou{display:none!important}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>Ma Plateforme — Boutiques, Livreurs, Services & Emploi</h1>
-    <div class="status-bar" id="accessStatus">Chargement...</div>
-  </header>
-
-  <nav class="no-print">
-    <button class="active" onclick="showTab('boutiques', this)">Boutiques & Produits</button>
-    <button onclick="showTab('factures', this)">Factures (Imprimer / PDF)</button>
-    <button onclick="showTab('livreurs', this)">Livreurs</button>
-    <button onclick="showTab('services', this)">Services & Bricolage</button>
-    <button onclick="showTab('emploi', this)">Emploi & Recruteurs</button>
-    <button onclick="showTab('abonnement', this)">Abonnement (10 €) & Clé</button>
-    <button onclick="showTab('admin', this)">Admin Clés (Propriétaire)</button>
-  </nav>
-
-  <main>
-    <div id="lockScreen" class="lock-banner" style="display:none;">
-      <h3>Essai de 15 jours terminé</h3>
-      <p>Pour continuer à publier et utiliser la plateforme, l'abonnement est de <strong>10 € par mois</strong>.</p>
-      <a class="btn btn-wa" href="https://wa.me/32465332804?text=Bonjour%2C%20je%20souhaite%20payer%2010%20euros%20pour%20mon%20abonnement%20d%27un%20mois." target="_blank">
-        Payer 10 € sur WhatsApp (04 65 33 28 04)
-      </a>
-      <div style="margin-top:12px;">
-        <label>Entrer votre clé d'accès reçue sur WhatsApp :</label>
-        <input type="text" id="unlockKeyInput" placeholder="Ex : MOIS-2026-ABCD" />
-        <button class="btn" onclick="activateKey()">Activer ma clé (30 jours)</button>
-      </div>
-    </div>
-
-    <!-- BOUTIQUES -->
-    <section id="tab-boutiques" class="card">
-      <h2>Boutiques & Produits</h2>
-      <p>Chaque boutique ou vendeur peut ajouter un produit avec sa photo et partager son lien direct.</p>
-      <form onsubmit="addItem(event, 'boutiques')">
-        <label>Nom de la boutique / commerçant</label>
-        <input type="text" id="b-shop" required placeholder="Ex : Chez Aminata" />
-        <label>Nom du produit</label>
-        <input type="text" id="b-title" required placeholder="Ex : Sac en cuir artisanal" />
-        <label>Prix (€)</label>
-        <input type="number" id="b-price" step="0.01" required placeholder="Ex : 35" />
-        <label>Photo du produit (fichier image ou lien)</label>
-        <input type="file" id="b-file" accept="image/*" />
-        <input type="url" id="b-imgurl" placeholder="Ou collez un lien d'image https://..." />
-        <label>Description</label>
-        <textarea id="b-desc" rows="2" placeholder="Détails du produit, livraison, contact..."></textarea>
-        <button class="btn" type="submit">Ajouter le produit</button>
-      </form>
-      <div class="grid" id="list-boutiques" style="margin-top:18px;"></div>
-    </section>
-
-    <!-- FACTURES -->
-    <section id="tab-factures" class="card" style="display:none;">
-      <h2>Créer une facture client</h2>
-      <p>Générez une facture propre, puis cliquez sur <strong>Imprimer / Enregistrer en PDF</strong>.</p>
-      <div class="grid">
-        <div>
-          <label>Nom de votre boutique / entreprise</label>
-          <input type="text" id="inv-biz" value="Ma Boutique" />
-          <label>Vos coordonnées / téléphone</label>
-          <input type="text" id="inv-contact" value="04 65 33 28 04" />
-        </div>
-        <div>
-          <label>Nom du client</label>
-          <input type="text" id="inv-client" placeholder="Ex : Jean Dupont" />
-          <label>Numéro de facture</label>
-          <input type="text" id="inv-num" value="FAC-001" />
-        </div>
-      </div>
-      <div class="grid">
-        <div>
-          <label>Article / Prestation</label>
-          <input type="text" id="inv-item" placeholder="Ex : Commande produits" />
-        </div>
-        <div>
-          <label>Quantité</label>
-          <input type="number" id="inv-qty" value="1" min="1" />
-        </div>
-        <div>
-          <label>Prix unitaire (€)</label>
-          <input type="number" id="inv-unit" value="50" step="0.01" />
-        </div>
-      </div>
-      <button class="btn no-print" onclick="renderInvoice()">Mettre à jour la facture</button>
-      <button class="btn btn-secondary no-print" onclick="window.print()">Imprimer / Télécharger PDF</button>
-
-      <div id="invoiceOutput" class="invoice-preview"></div>
-    </section>
-
-    <!-- LIVREURS -->
-    <section id="tab-livreurs" class="card">
-      <h2>Livreurs</h2>
-      <p>Présentez votre activité de livraison : moyen de transport, zones, tarifs et fonctionnement.</p>
-      <form onsubmit="addItem(event, 'livreurs')">
-        <label>Nom du livreur / équipe</label>
-        <input type="text" id="l-shop" required placeholder="Ex : Express Livraison" />
-        <label>Titre de présentation</label>
-        <input type="text" id="l-title" required placeholder="Ex : Livraison rapide en scooter et voiture" />
-        <label>Tarif de base (€)</label>
-        <input type="number" id="l-price" step="0.01" required placeholder="Ex : 5" />
-        <label>Comment vous fonctionnez (zones, horaires, matériel)</label>
-        <textarea id="l-desc" rows="3" placeholder="Ex : Sac isotherme, paiement à la livraison ou mobile, disponible 7j/7..."></textarea>
-        <button class="btn" type="submit">Publier mon profil livreur</button>
-      </form>
-      <div class="grid" id="list-livreurs" style="margin-top:18px;"></div>
-    </section>
-
-    <!-- SERVICES -->
-    <section id="tab-services" class="card">
-      <h2>Services & Bricolage</h2>
-      <p>Proposez vos services : plomberie, électricité, montage de meubles, nettoyage, dépannage...</p>
-      <form onsubmit="addItem(event, 'services')">
-        <label>Nom du prestataire</label>
-        <input type="text" id="s-shop" required placeholder="Ex : Karim Bricolage" />
-        <label>Service proposé</label>
-        <input type="text" id="s-title" required placeholder="Ex : Montage meubles, pose tringles et réparations" />
-        <label>Tarif indicatif (€ / heure ou forfait)</label>
-        <input type="number" id="s-price" step="0.01" required placeholder="Ex : 25" />
-        <label>Détails du service et zone d'intervention</label>
-        <textarea id="s-desc" rows="2" placeholder="Ex : Intervention rapide, outils fournis, devis clair..."></textarea>
-        <button class="btn" type="submit">Publier mon service</button>
-      </form>
-      <div class="grid" id="list-services" style="margin-top:18px;"></div>
-    </section>
-
-    <!-- EMPLOI -->
-    <section id="tab-emploi" class="card">
-      <h2>Emploi & Recruteurs</h2>
-      <p>Espace pour les personnes qui cherchent un travail et pour les recruteurs qui publient des offres.</p>
-      <form onsubmit="addItem(event, 'emploi')">
-        <label>Vous êtes</label>
-        <select id="e-shop">
-          <option value="Candidat (cherche un emploi)">Candidat (cherche un emploi)</option>
-          <option value="Recruteur (propose un poste)">Recruteur (propose un poste)</option>
-        </select>
-        <label>Poste recherché ou proposé</label>
-        <input type="text" id="e-title" required placeholder="Ex : Vendeur en boutique / Préparateur de commandes" />
-        <label>Prétention ou salaire indicatif (€)</label>
-        <input type="number" id="e-price" step="0.01" required placeholder="Ex : 1500" />
-        <label>Expérience, disponibilités ou détails du poste</label>
-        <textarea id="e-desc" rows="2" placeholder="Ex : Disponible tout de suite, sérieux, permis B..."></textarea>
-        <button class="btn" type="submit">Publier l'annonce</button>
-      </form>
-      <div class="grid" id="list-emploi" style="margin-top:18px;"></div>
-    </section>
-
-    <!-- ABONNEMENT -->
-    <section id="tab-abonnement" class="card">
-      <h2>Abonnement (15 jours gratuits, puis 10 € / mois)</h2>
-      <p>Chaque utilisateur profite de <strong>15 jours gratuits</strong>. Ensuite, l'accès coûte <strong>10 € par mois</strong>.</p>
-      <p>Pour payer les 10 €, contactez directement l'administrateur sur WhatsApp au <strong>04 65 33 28 04</strong> afin de recevoir votre clé d'accès d'un mois.</p>
-      <a class="btn btn-wa" href="https://wa.me/32465332804?text=Bonjour%2C%20je%20veux%20payer%2010%20euros%20pour%20activer%20mon%20acces%20d%27un%20mois." target="_blank">
-        Contacter sur WhatsApp (04 65 33 28 04)
-      </a>
-      <div style="margin-top:16px;">
-        <label>Saisir votre clé d'accès (30 jours)</label>
-        <input type="text" id="subKeyInput" placeholder="Collez ici la clé reçue sur WhatsApp" />
-        <button class="btn" onclick="activateFromSubTab()">Valider ma clé</button>
-      </div>
-    </section>
-
-    <!-- ADMIN CLES -->
-    <section id="tab-admin" class="card">
-      <h2>Espace Propriétaire — Générer des clés d'accès (30 jours)</h2>
-      <p>Après réception des <strong>10 €</strong> sur WhatsApp (04 65 33 28 04), générez une clé ici et envoyez-la au client.</p>
-      <label>Code secret propriétaire (par défaut : ADMIN2026)</label>
-      <input type="password" id="adminPass" placeholder="Entrez ADMIN2026" />
-      <button class="btn" onclick="generateAccessKey()">Générer une nouvelle clé 30 jours</button>
-      <div id="generatedKeysList" style="margin-top:14px;"></div>
-    </section>
-  </main>
-
-  <script>
-    const DAY_MS = 24 * 60 * 60 * 1000;
-    const TRIAL_DAYS = 15;
-    const ADMIN_SECRET = "ADMIN2026";
-
-    function initTrial() {
-      let firstVisit = localStorage.getItem("firstVisitTs");
-      if (!firstVisit) {
-        firstVisit = String(Date.now());
-        localStorage.setItem("firstVisitTs", firstVisit);
-      }
-      const validUntil = Number(localStorage.getItem("subscriptionValidUntil") || 0);
-      const now = Date.now();
-      const trialEnd = Number(firstVisit) + TRIAL_DAYS * DAY_MS;
-
-      const statusEl = document.getElementById("accessStatus");
-      const lockEl = document.getElementById("lockScreen");
-
-      if (validUntil > now) {
-        const daysLeft = Math.ceil((validUntil - now) / DAY_MS);
-        statusEl.textContent = "Abonnement actif : " + daysLeft + " jour(s) restant(s)";
-        lockEl.style.display = "none";
-      } else if (now <= trialEnd) {
-        const trialLeft = Math.ceil((trialEnd - now) / DAY_MS);
-        statusEl.textContent = "Essai gratuit : " + trialLeft + " jour(s) restant(s)";
-        lockEl.style.display = "none";
-      } else {
-        statusEl.textContent = "Essai expiré — 10 € / mois requis";
-        lockEl.style.display = "block";
-      }
-    }
-
-    function generateAccessKey() {
-      const pass = document.getElementById("adminPass").value;
-      if (pass !== ADMIN_SECRET) {
-        alert("Code propriétaire incorrect.");
-        return;
-      }
-      const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
-      const newKey = "VIP30-" + rand;
-      const keys = JSON.parse(localStorage.getItem("issuedKeys") || "[]");
-      keys.unshift({ key: newKey, used: false, createdAt: new Date().toLocaleDateString("fr-FR") });
-      localStorage.setItem("issuedKeys", JSON.stringify(keys));
-      renderKeys();
-    }
-
-    function renderKeys() {
-      const keys = JSON.parse(localStorage.getItem("issuedKeys") || "[]");
-      const box = document.getElementById("generatedKeysList");
-      if (!keys.length) {
-        box.innerHTML = "<p>Aucune clé générée pour le moment.</p>";
-        return;
-      }
-      box.innerHTML = keys.map(k =>
-        `<span class="code-badge">${k.key} (${k.used ? "Utilisée" : "Disponible"} — ${k.createdAt})</span>`
-      ).join("");
-    }
-
-    function applyKey(rawKey) {
-      const clean = (rawKey || "").trim().toUpperCase();
-      if (!clean) {
-        alert("Veuillez entrer une clé.");
-        return;
-      }
-      const keys = JSON.parse(localStorage.getItem("issuedKeys") || "[]");
-      const match = keys.find(k => k.key === clean && !k.used);
-      if (!match) {
-        alert("Clé invalide ou déjà utilisée.");
-        return;
-      }
-      match.used = true;
-      localStorage.setItem("issuedKeys", JSON.stringify(keys));
-      const newExpiry = Date.now() + 30 * DAY_MS;
-      localStorage.setItem("subscriptionValidUntil", String(newExpiry));
-      alert("Clé activée ! Votre accès est ouvert pour 30 jours.");
-      initTrial();
-      renderKeys();
-    }
-
-    function activateKey() {
-      applyKey(document.getElementById("unlockKeyInput").value);
-    }
-
-    function activateFromSubTab() {
-      applyKey(document.getElementById("subKeyInput").value);
-    }
-
-    function showTab(tabName, btn) {
-      document.querySelectorAll("main > section").forEach(sec => sec.style.display = "none");
-      document.getElementById("tab-" + tabName).style.display = "block";
-      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      if (tabName === "factures") renderInvoice();
-    }
-
-    function readImage(section) {
-      return new Promise(resolve => {
-        if (section !== "boutiques") return resolve("");
-        const fileInput = document.getElementById("b-file");
-        const urlInput = document.getElementById("b-imgurl").value.trim();
-        if (fileInput && fileInput.files && fileInput.files[0]) {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.readAsDataURL(fileInput.files[0]);
-        } else {
-          resolve(urlInput);
-        }
-      });
-    }
-
-    async function addItem(e, section) {
-      e.preventDefault();
-      const prefix = section[0];
-      const shop = document.getElementById(prefix + "-shop").value.trim();
-      const title = document.getElementById(prefix + "-title").value.trim();
-      const price = document.getElementById(prefix + "-price").value.trim();
-      const desc = document.getElementById(prefix + "-desc").value.trim();
-      const img = await readImage(section);
-      const id = section + "-" + Date.now();
-
-      const items = JSON.parse(localStorage.getItem("data_" + section) || "[]");
-      items.unshift({ id, shop, title, price, desc, img });
-      localStorage.setItem("data_" + section, JSON.stringify(items));
-      e.target.reset();
-      renderSection(section);
-    }
-
-    function shareLink(id) {
-      const shareUrl = window.location.href.split("#")[0] + "#" + id;
-      navigator.clipboard?.writeText(shareUrl);
-      prompt("Lien de partage de cet utilisateur :", shareUrl);
-    }
-
-    function renderSection(section) {
-      const items = JSON.parse(localStorage.getItem("data_" + section) || "[]");
-      const container = document.getElementById("list-" + section);
-      if (!items.length) {
-        container.innerHTML = "<p>Aucune publication pour l'instant.</p>";
-        return;
-      }
-      container.innerHTML = items.map(it => `
-        <div class="item-box" id="${it.id}">
-          ${it.img ? `<img src="${it.img}" alt="${it.title}" /> `: ""}
-          <strong>${it.title}</strong><br />
-          <span>Par : ${it.shop}</span> — <strong>${it.price} €</strong>
-          <p style="margin:8px 0;font-size:0.9rem;color:#475569;">${it.desc || ""}</p>
-          <button class="btn btn-secondary" onclick="shareLink('${it.id}')">Copier le lien de partage</button>
-        </div>
-      `).join("");
-    }
-
-    function renderInvoice() {
-      const biz = document.getElementById("inv-biz").value || "Ma Boutique";
-      const contact = document.getElementById("inv-contact").value || "";
-      const client = document.getElementById("inv-client").value || "Client";
-      const num = document.getElementById("inv-num").value || "FAC-001";
-      const item = document.getElementById("inv-item").value || "Article / Service";
-      const qty = Number(document.getElementById("inv-qty").value || 1);
-      const unit = Number(document.getElementById("inv-unit").value || 0);
-      const total = (qty * unit).toFixed(2);
-
-      document.getElementById("invoiceOutput").innerHTML = `
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-          <div>
-            <h3 style="margin:0;">${biz}</h3>
-            <div>${contact}</div>
-          </div>
-          <div style="text-align:right;">
-            <strong>FACTURE ${num}</strong><br />
-            <span>Date : ${new Date().toLocaleDateString("fr-FR")}</span><br />
-            <span>Client : ${client}</span>
-          </div>
-        </div>
-        <hr style="margin:14px 0;" />
-        <p><strong>Désignation :</strong> ${item}</p>
-        <p><strong>Quantité :</strong> ${qty} × ${unit.toFixed(2)} €</p>
-        <h3 style="margin-top:14px;">Total à payer : ${total} €</h3>
-      `;
-    }
-
-    initTrial();
-    renderKeys();
-    ["boutiques", "livreurs", "services", "emploi"].forEach(renderSection);
-    renderInvoice();
-  </script>
+<header><h1>Ma Plateforme — Boutiques, Livreurs, Services &amp; Emploi</h1><span id="statut">Chargement…</span> <button id="moncompte" class="clair">Se connecter</button></header>
+<div class="store"></div>
+<nav></nav>
+<main>
+<section id="p-compte"><form id="compte">
+<h2>Mon compte</h2>
+<div id="deco"><button type="button" class="clair" id="google" hidden>Continuer avec Google</button>
+<label>Adresse e-mail<input name="email" type="email" required autocomplete="email"></label>
+<label>Mot de passe (6 caractères minimum)<input name="mdp" type="password" required minlength="6" autocomplete="current-password"></label>
+<button name="connexion">Se connecter</button><button name="inscription" class="clair">Créer mon compte</button></div>
+<div id="co" hidden><p id="qui"></p><button type="button" id="sortir">Se déconnecter</button></div>
+</form></section>
+<div id="verrou" class="boite"><h3>Essai terminé</h3><p>Abonnez-vous pour continuer à publier : 10 € par mois.</p><button data-va="abonnement">Payer ou entrer ma clé</button></div>
+<div id="pages"></div>
+<section id="p-factures"><form id="fact">
+<h2>Factures</h2>
+<label>Votre entreprise<input name="biz" value="Ma Boutique"></label>
+<label>Votre téléphone<input name="tel"></label>
+<label>Client<input name="client"></label>
+<label>Numéro de facture<input name="num" value="FAC-001"></label>
+<label>Article ou prestation<input name="art"></label>
+<label>Quantité<input name="qte" type="number" value="1" min="1"></label>
+<label>Prix unitaire (€)<input name="pu" type="number" value="0" step="0.01"></label>
+<button type="button" onclick="print()">Imprimer ou enregistrer en PDF</button>
+</form><div class="facture" id="apercu"></div></section>
+<section id="p-abonnement"><div class="boite">
+<h2>15 jours gratuits, puis 10 € par mois</h2>
+<p>Payez sur WhatsApp, recevez votre clé, collez-la ici.</p>
+<a class="btn wa" target="_blank" href="https://wa.me/32465332804?text=Bonjour%2C%20je%20veux%20payer%2010%20euros%20pour%20mon%20abonnement.">WhatsApp +32 465 33 28 04</a>
+<label>Votre clé d’accès<input id="cle" placeholder="VIP30-…"></label><p><button id="activer">Activer ma clé</button></p>
+</div></section>
+<section id="p-admin"><div class="boite">
+<h2>Espace propriétaire</h2>
+<label>Code secret<input id="code" type="password"></label><p><button id="generer">Créer une clé de 30 jours</button></p>
+<p class="prix" id="nouvelle"></p>
+</div></section>
+</main>
+<dialog id="vue"></dialog>
+<script>
+const URL_SB="https://ipnjyqeiwwspklvotsln.supabase.co",CLE="sb_publishable_2mB54bHgNt9QTOiPiAUjtQ_Qh9dl0tk";
+const $=id=>document.getElementById(id);
+const x=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const CATS={
+ boutiques:["Boutiques","Nom de la boutique","Nom du produit","Prix (€)","Ajouter mon produit"],
+ livreurs:["Livreurs","Votre nom","Vos zones de livraison","Tarif de base (€)","Publier mon profil"],
+ services:["Bricolage","Votre nom","Service proposé","Tarif indicatif (€)","Publier mon service"],
+ chercheurs:["Chercheurs d’emploi","Votre nom","Poste recherché","Salaire souhaité (€)","Publier mon profil"],
+ recruteurs:["Recruteurs","Nom de l’entreprise","Poste proposé","Salaire (€)","Publier mon offre"]};
+async function sb(nom,d){
+ const r=await fetch(URL_SB+"/rest/v1/rpc/"+nom,{method:"POST",headers:await entetes(),body:JSON.stringify(d)});
+ const t=await r.text(),j=t?JSON.parse(t):null;
+ if(!r.ok)throw new Error(j&&j.message||"Erreur, réessayez.");
+ return j;
+}
+let ses=JSON.parse(localStorage.getItem("session")||"null"),moi=ses?ses.user.id:"";
+function garder(j){
+ ses=j&&j.access_token?{a:j.access_token,r:j.refresh_token,fin:Date.now()+(j.expires_in-60)*1000,user:j.user}:null;
+ moi=ses?ses.user.id:"";
+ ses?localStorage.setItem("session",JSON.stringify(ses)):localStorage.removeItem("session");
+}
+async function auth(chemin,corps,jeton){
+ const r=await fetch(URL_SB+"/auth/v1/"+chemin,{method:corps?"POST":"GET",headers:{apikey:CLE,"Content-Type":"application/json",...(jeton?{Authorization:"Bearer "+jeton}:{})},body:corps&&JSON.stringify(corps)});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok){const e=new Error({invalid_credentials:"E-mail ou mot de passe incorrect.",user_already_exists:"Ce compte existe déjà : connectez-vous.",weak_password:"Mot de passe trop court."}[j.error_code]||j.msg||"Connexion impossible.");e.status=r.status;throw e}
+ return j;
+}
+async function entetes(){
+ if(ses&&Date.now()>ses.fin){try{garder(await auth("token?grant_type=refresh_token",{refresh_token:ses.r}))}catch(e){if(e.status<500){garder(null);compte()}}}
+ return {apikey:CLE,"Content-Type":"application/json",...(ses?{Authorization:"Bearer "+ses.a}:{})};
+}
+function compte(){
+ $("deco").hidden=!!ses;$("co").hidden=!ses;
+ $("qui").textContent=ses?"Connecté : "+ses.user.email:"";
+ $("moncompte").textContent=ses?"Mon compte":"Se connecter";
+}
+function exiger(){
+ if(ses)return true;
+ aller("compte");alert("Connectez-vous ou créez un compte pour continuer.");return false;
+}
+function aller(p){
+ document.querySelectorAll("section").forEach(s=>s.classList.toggle("actif",s.id==="p-"+p));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("actif",b.dataset.va===p));
+}
+document.querySelector("nav").innerHTML=Object.entries({...Object.fromEntries(Object.entries(CATS).map(([k,v])=>[k,v[0]])),factures:"Factures",abonnement:"Abonnement",admin:"Propriétaire"}).map(([k,n])=>`<button data-va="${k}">${n}</button>`).join("");
+$("pages").innerHTML=Object.entries(CATS).map(([k,c])=>`<section id="p-${k}"><h2>${c[0]}</h2><p><button class="clair" data-rubrique="${k}">Copier le lien de cette rubrique</button></p><form data-cat="${k}">
+<label>${c[1]}<input name="shop" required maxlength="80"></label>
+<label>${c[2]}<input name="title" required maxlength="120"></label>
+<label>${c[3]}<input name="price" type="number" min="0" step="0.01" required></label>
+<label>Votre numéro WhatsApp<input name="wa" type="tel" required maxlength="30" placeholder="+32 4… ou +221 7…"></label>
+<label>Description<textarea name="desc" rows="3" maxlength="600"></textarea></label>
+${k==="boutiques"?`<label>Photos (10 maximum, sélectionnez-en plusieurs)<input name="photos" type="file" accept="image/*" multiple></label>`:""}
+<button>${c[4]}</button></form><div class="grille" id="l-${k}"></div></section>`).join("");
+function wa(n){
+ let c=String(n).replace(/\D/g,"");
+ if(c.startsWith("00"))c=c.slice(2);else if(c.startsWith("0"))c="32"+c.slice(1);
+ return c?`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${c}">WhatsApp</a>`:"";
+}
+async function liste(k){
+ try{
+  const l=await sb("lister3",{p_section:k});
+  $("l-"+k).innerHTML=l.map(a=>`<article class="fiche">${a.couverture?`<img class="couv" src="${x(a.couverture)}" alt="${x(a.title)}">`:""}
+  <h3>${x(a.title)}</h3><div>${x(a.shop)}</div><div class="prix">${x(a.price)} €</div>
+  <div class="actions">${wa(a.whatsapp)}<button data-voir="${a.id}">Voir ${a.nb>1?a.nb+" photos":""}</button><button class="clair" data-lien="${a.id}">Copier le lien</button></div></article>`).join("")||"<p>Aucune annonce. Publiez la première.</p>";
+ }catch(e){$("l-"+k).innerHTML="<p>Chargement impossible. Rechargez la page.</p>"}
+}
+async function voir(id){
+ const a=(await sb("voir",{p_id:id,p_appareil:moi}))[0],v=$("vue");
+ if(!a)return alert("Cette annonce n’existe plus.");
+ v.innerHTML=`<h2>${x(a.title)}</h2><div>${x(a.shop)}</div><div class="prix">${x(a.price)} €</div><p>${x(a.description)}</p>
+ <div class="photos">${a.photos.map((p,i)=>`<div><img src="${x(p)}" alt="Photo ${i+1}">${a.mien?`<button class="rouge" data-retirer="${i+1}">Retirer</button>`:""}</div>`).join("")}</div>
+ ${a.mien&&a.section==="boutiques"?`<label>Ajouter des photos<input type="file" id="plus" accept="image/*" multiple></label>`:""}
+ <p class="actions">${wa(a.whatsapp)}<button class="clair" data-lien="${a.id}">Copier le lien</button>${a.mien?`<button class="rouge" data-suppr>Supprimer l’annonce</button>`:""}<button id="fermer">Fermer</button></p>`;
+ v.dataset.id=a.id;v.dataset.cat=a.section;v.dataset.nb=a.photos.length;
+ if(!v.open)v.showModal();
+}
+async function reduire(f){
+ const i=await createImageBitmap(f),e=Math.min(1,600/Math.max(i.width,i.height)),c=document.createElement("canvas");
+ c.width=i.width*e;c.height=i.height*e;c.getContext("2d").drawImage(i,0,0,c.width,c.height);
+ return c.toDataURL("image/jpeg",.65);
+}
+async function envoyer(id,fichiers){
+ for(const f of fichiers)await sb("ajouter_photo3",{p_appareil:moi,p_id:id,p_img:await reduire(f)});
+}
+document.addEventListener("submit",async ev=>{
+ ev.preventDefault();
+ const f=ev.target,k=f.dataset.cat;
+ if(f.id==="compte"){
+  const d={email:f.email.value,password:f.mdp.value},neuf=ev.submitter&&ev.submitter.name==="inscription";
+  try{
+   const j=await auth(neuf?"signup":"token?grant_type=password",d);
+   if(!j.access_token)return alert("Compte créé. Confirmez votre e-mail puis connectez-vous.");
+   garder(j);f.reset();compte();statut();aller("boutiques");
+  }catch(e){alert(e.message)}
+  return;
+ }
+ if(!k||!exiger())return;
+ const fichiers=[...(f.photos?.files||[])],b=f.querySelector("button"),nom=b.textContent;
+ if(fichiers.length>10)return alert("10 photos maximum.");
+ b.disabled=true;b.textContent="Publication…";
+ try{
+  const id=await sb("publier3",{p_appareil:moi,p_section:k,p_shop:f.shop.value,p_title:f.title.value,p_price:+f.price.value,p_desc:f.desc.value,p_wa:f.wa.value});
+  try{await envoyer(id,fichiers)}catch(e){alert("Annonce publiée, mais une photo n’est pas passée. Ajoutez-la avec « Voir ».")}
+  f.reset();await liste(k);alert("Publication en ligne !");
+ }catch(e){alert(e.message)}
+ b.disabled=false;b.textContent=nom;
+});
+document.addEventListener("click",async ev=>{
+ const b=ev.target.closest("button");if(!b)return;
+ const d=b.dataset,v=$("vue");
+ try{
+  if(d.va)aller(d.va);
+  if(b.id==="moncompte")aller("compte");
+  if(b.id==="sortir"){garder(null);compte();statut()}
+  if(b.id==="google")location.href=URL_SB+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(location.href.split("#")[0]);
+  if(d.voir)await voir(d.voir);
+  if(d.rubrique){const u=location.href.split("#")[0]+"#"+d.rubrique;navigator.clipboard.writeText(u).then(()=>{b.textContent="Lien copié"},()=>prompt("Lien de la rubrique :",u))}
+  if(d.lien){const u=location.href.split("#")[0]+"#"+d.lien;navigator.clipboard.writeText(u).then(()=>{b.textContent="Lien copié"},()=>prompt("Votre lien :",u))}
+  if(b.id==="fermer")v.close();
+  if(d.retirer){await sb("retirer_photo",{p_appareil:moi,p_id:v.dataset.id,p_rang:+d.retirer});await voir(v.dataset.id);liste(v.dataset.cat)}
+  if("suppr" in d&&confirm("Supprimer cette annonce ?")){await sb("supprimer3",{p_appareil:moi,p_id:v.dataset.id});v.close();liste(v.dataset.cat)}
+  if(b.id==="activer"&&exiger()){await sb("activer_cle",{p_cle:$("cle").value,p_appareil:moi});alert("Clé activée pour 30 jours !");statut()}
+  if(b.id==="generer")$("nouvelle").textContent=await sb("generer_cle",{p_secret:$("code").value});
+ }catch(e){alert(e.message)}
+});
+$("vue").addEventListener("change",async ev=>{
+ const v=$("vue"),f=[...ev.target.files];
+ if(+v.dataset.nb+f.length>10)return alert("10 photos maximum.");
+ ev.target.disabled=true;
+ try{await envoyer(v.dataset.id,f)}catch(e){alert(e.message)}
+ await voir(v.dataset.id);liste(v.dataset.cat);
+});
+function facture(){
+ const f=$("fact"),t=(f.qte.value*f.pu.value).toFixed(2);
+ $("apercu").innerHTML=`<h3>${x(f.biz.value)}</h3><div>${x(f.tel.value)}</div><p><b>Facture ${x(f.num.value)}</b><br>Date : ${new Date().toLocaleDateString("fr-FR")}<br>Client : ${x(f.client.value)}</p><p>${x(f.art.value)}<br>${x(f.qte.value)} × ${(+f.pu.value).toFixed(2)} €</p><h3>Total : ${t} €</h3>`;
+}
+$("fact").addEventListener("input",facture);
+async function statut(){
+ if(!ses){$("statut").textContent="15 jours gratuits";$("verrou").style.display="none";return}
+ const debut=Date.parse(ses.user.created_at)||Date.now();
+ let fin=0;try{const d=await sb("statut_acces",{p_appareil:moi});if(d)fin=Date.parse(d)}catch(e){}
+ const n=Date.now(),j=t=>Math.ceil((t-n)/864e5),essai=debut+15*864e5;
+ $("statut").textContent=fin>n?`Abonnement actif : ${j(fin)} jours`:essai>n?`Essai gratuit : ${j(essai)} jours`:"Essai terminé";
+ $("verrou").style.display=fin>n||essai>n?"none":"block";
+}
+const retour=new URLSearchParams(location.hash.slice(1));
+async function demarrer(){
+ if(retour.get("access_token")){
+  try{const t=retour.get("access_token");garder({access_token:t,refresh_token:retour.get("refresh_token"),expires_in:+retour.get("expires_in"),user:await auth("user",null,t)})}catch(e){alert(e.message)}
+  history.replaceState(null,"",location.pathname);
+ }
+ compte();statut();
+}
+auth("settings").then(j=>{$("google").hidden=!j.external.google}).catch(()=>{});
+aller("boutiques");facture();demarrer();Object.keys(CATS).forEach(liste);
+const h=retour.get("access_token")?"":location.hash.slice(1);
+if(CATS[h])aller(h);else if(h)voir(h).then(()=>{if($("vue").dataset.cat)aller($("vue").dataset.cat)}).catch(()=>{});
+</script>
 </body>
 </html>
-<script>
-const SB_URL = "https://ipnjyqeiwwspklvotsln.supabase.co";
-const SB_KEY = "sb_publishable_2mB54bHgNt9QTOiPiAUjtQ_Qh9dl0tk";
-
-async function sb(nom, donnees) {
-  const r = await fetch(SB_URL + "/rest/v1/rpc/" + nom, {
-    method: "POST",
-    headers: { apikey: SB_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify(donnees)
-  });
-  const rep = await r.json();
-  if (!r.ok) throw new Error(rep.message);
-  return rep;
-}
-
-function appareil() {
-  let id = localStorage.getItem("appareilId");
-  if (!id) {
-    id = crypto.randomUUID();
-    localStorage.setItem("appareilId", id);
-  }
-  return id;
-}
-
-async function initTrial() {
-  const statut = document.getElementById("accessStatus");
-  const verrou = document.getElementById("lockScreen");
-  const debut = Number(localStorage.getItem("firstVisitTs")) || Date.now();
-  let fin = 0;
-  try {
-    const d = await sb("statut_acces", { p_appareil: appareil() });
-    if (d) fin = new Date(d).getTime();
-  } catch (e) {
-    console.error(e);
-  }
-  const essai = debut + 15 * 86400000;
-  const now = Date.now();
-  verrou.style.display = "none";
-  if (fin > now) {
-    statut.textContent = "Abonnement actif : " + Math.ceil((fin - now) / 86400000) + " jour(s)";
-  } else if (essai > now) {
-    statut.textContent = "Essai gratuit : " + Math.ceil((essai - now) / 86400000) + " jour(s)";
-  } else {
-    statut.textContent = "Essai expiré — 10 € / mois";
-    verrou.style.display = "block";
-  }
-}
-
-async function generateAccessKey() {
-  try {
-    const cle = await sb("generer_cle", { p_secret: document.getElementById("adminPass").value });
-    document.getElementById("generatedKeysList").innerHTML =
-      '<span class="code-badge">' + cle + '</span>';
-  } catch (e) {
-    alert(e.message);
-  }
-}
-
-async function applyKey(cle) {
-  try {
-    await sb("activer_cle", { p_cle: cle, p_appareil: appareil() });
-    alert("Clé activée pour 30 jours !");
-    initTrial();
-  } catch (e) {
-    alert(e.message);
-  }
-}
-
-const champ = document.getElementById("adminPass");
-champ.placeholder = "Ton code propriétaire";
-champ.previousElementSibling.textContent = "Code secret propriétaire";
-document.getElementById("generatedKeysList").innerHTML = "";
-initTrial();
-</script>
-<script>
-function propre(t) {
-  return String(t ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
-}
-
-async function renderSection(section) {
-  const zone = document.getElementById("list-" + section);
-  try {
-    const items = await sb("lister", { p_section: section });
-    zone.innerHTML = items.length ? items.map(it => `
-      <div class="item-box" id="${it.id}">
-        ${it.img ? "<img alt='' src='" + propre(it.img) + "'>" : ""}
-        <strong>${propre(it.title)}</strong><br>
-        <span>Par : ${propre(it.shop)}</span> — <strong>${propre(it.price)} €</strong>
-        <p>${propre(it.description)}</p>
-        <button class="btn btn-secondary" onclick="shareLink('${it.id}')">Copier le lien de partage</button>
-      </div>`).join("") : "<p>Aucune publication pour l'instant.</p>";
-  } catch (e) {
-    zone.innerHTML = "<p>Chargement impossible. Rechargez la page.</p>";
-  }
-}
-
-async function readImage(section) {
-  if (section !== "boutiques") return "";
-  const fichier = document.getElementById("b-file").files[0];
-  if (!fichier) return document.getElementById("b-imgurl").value.trim();
-  const image = await createImageBitmap(fichier);
-  const echelle = Math.min(1, 500 / Math.max(image.width, image.height));
-  const c = document.createElement("canvas");
-  c.width = image.width * echelle;
-  c.height = image.height * echelle;
-  c.getContext("2d").drawImage(image, 0, 0, c.width, c.height);
-  return c.toDataURL("image/jpeg", 0.6);
-}
-
-async function addItem(e, section) {
-  e.preventDefault();
-  const formulaire = e.target;
-  const p = section[0] + "-";
-  const val = n => document.getElementById(p + n).value.trim();
-  try {
-    await sb("publier", {
-      p_appareil: appareil(), p_section: section,
-      p_shop: val("shop"), p_title: val("title"),
-      p_price: Number(val("price")), p_desc: val("desc"),
-      p_img: await readImage(section)
-    });
-    formulaire.reset();
-    alert("Publication en ligne !");
-    renderSection(section);
-  } catch (err) {
-    alert(err.message);
-  }
-}
-
-["boutiques", "livreurs", "services", "emploi"].forEach(async section => {
-  await renderSection(section);
-  const cible = document.getElementById(location.hash.slice(1));
-  if (cible && cible.closest("#tab-" + section)) {
-    showTab(section, document.querySelector("nav button[onclick*=" + section + "]"));
-    cible.scrollIntoView();
-  } else {
-    showTab(document.querySelector("nav button.active").getAttribute("onclick").split("'")[1],
-      document.querySelector("nav button.active"));
-  }
-});
-</script>
