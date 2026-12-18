@@ -3,47 +3,76 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ma Plateforme — Boutiques, Livreurs, Services & Emploi</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{--vert:#0f3d2e;--safran:#ffb000;--fond:#f3f7f4;--encre:#14201b;--wa:#157f41}
+:root{--bleu:#1d4ed8;--rouge:#e11d48;--vert:#1d4ed8;--safran:#ffd23f;--fond:#f4f5fb;--encre:#141a33;--wa:#157f41;--deg:linear-gradient(135deg,#1d4ed8 0%,#6d28d9 52%,#e11d48 100%)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.5 system-ui,sans-serif}
+body{margin:0;background:radial-gradient(900px 500px at 0 0,#dbe5ff,transparent),radial-gradient(900px 500px at 100% 0,#ffdce4,transparent),var(--fond);background-attachment:fixed;color:var(--encre);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif}
 h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 10px}
-header{background:var(--vert);color:#fff;padding:26px 18px 22px}
+header{background:var(--deg);color:#fff;padding:30px 18px 26px;box-shadow:0 10px 30px #6d28d955}
 header h1{font-size:clamp(1.9rem,7vw,3rem);max-width:14em}
 #statut{display:inline-block;background:var(--safran);color:var(--encre);padding:5px 12px;border-radius:20px;font-weight:700;font-size:.9rem}
-.store{height:18px;background:radial-gradient(circle at 50% 0,var(--safran) 17px,transparent 18px) 0 0/36px 18px}
-nav{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;position:sticky;top:0;background:var(--fond);z-index:2}
-button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;background:var(--vert);color:#fff;text-decoration:none;display:inline-block}
-nav button{white-space:nowrap;background:#fff;color:var(--vert);border:2px solid var(--vert)}
-nav button.actif{background:var(--vert);color:#fff}
-.wa{background:var(--wa)}.clair{background:#dfeae3;color:var(--vert)}.rouge{background:#b42318}
+.store{height:18px;background:radial-gradient(circle at 50% 0,#e11d48 17px,transparent 18px) 0 0/36px 18px;filter:drop-shadow(0 4px 4px #0002)}
+nav{margin-top:14px;display:flex;gap:8px;overflow-x:auto;padding:12px 18px;position:sticky;top:0;background:var(--fond);z-index:2}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;background:var(--deg);color:#fff;text-decoration:none;display:inline-block;box-shadow:0 6px 16px #6d28d940;transition:transform .15s}
+button:hover,.btn:hover{transform:translateY(-2px)}
+nav button{white-space:nowrap;background:#fff;color:var(--bleu);border:2px solid #c9d4fb;box-shadow:none}
+nav button.actif{background:var(--deg);color:#fff;border-color:transparent}
+.wa{background:var(--wa)}.clair{background:#e8ecff;color:var(--bleu);box-shadow:none}.rouge{background:#b42318}
 main{max-width:960px;margin:auto;padding:8px 16px 60px}
 section{display:none}section.actif{display:block}
-form,.boite{background:#fff;border-radius:18px;padding:18px;margin-bottom:22px;border-top:6px solid var(--safran)}
+form,.boite{background:#fff;border-radius:20px;padding:20px;margin-bottom:22px;box-shadow:0 12px 34px #1d4ed81f;border-top:6px solid;border-image:var(--deg) 1;border-radius:0 0 20px 20px}
 label{display:block;font-weight:700;margin-top:12px}
 input,textarea,select{width:100%;padding:11px;margin-top:4px;border:2px solid #cfdcd4;border-radius:10px;font:inherit}
 form button{margin-top:16px;width:100%}
 :focus-visible{outline:3px solid var(--safran);outline-offset:2px}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.fiche{background:#fff;border-radius:16px;overflow:hidden;padding-bottom:14px}
+.fiche{background:#fff;border-radius:18px;overflow:hidden;padding-bottom:14px;box-shadow:0 10px 26px #1d4ed824;transition:transform .2s}.fiche:hover{transform:translateY(-4px)}
 .fiche>*{margin:8px 14px 0}
 .fiche>.couv{margin:0;width:100%;aspect-ratio:1;object-fit:cover;display:block}
-.prix{font:800 1.4rem 'Bricolage Grotesque',sans-serif;color:var(--vert)}
+.prix{font:800 1.4rem 'Bricolage Grotesque',sans-serif;background:var(--deg);-webkit-background-clip:text;background-clip:text;color:transparent}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
 dialog{width:min(640px,94vw);max-height:90vh;border:0;border-radius:18px;padding:18px}
-dialog::backdrop{background:#0f3d2ecc}
+dialog::backdrop{background:#1b1050cc}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
 .photos img{width:100%;border-radius:10px;display:block}
 .photos button{width:100%;margin-top:4px;padding:6px}
 #verrou{display:none}
 .facture{border:2px solid var(--encre);border-radius:12px;padding:18px;background:#fff}
-@media print{header,.store,nav,form,.noprint,#verrou{display:none!important}}
+
+.barre{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#0b1030;color:#fff;flex-wrap:wrap}
+.marque{display:flex;align-items:center;gap:10px;font:800 1.1rem 'Bricolage Grotesque',sans-serif;margin-right:auto}
+.logo{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--deg);font-size:.9rem}
+#statut{background:#ffffff1f;color:#fff;font-size:.8rem;padding:5px 12px}
+.hero{position:relative;overflow:hidden;background:var(--deg);color:#fff;padding:52px 20px 46px;text-align:center;box-shadow:none}
+.hero>*{position:relative}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:flotte 9s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;background:#38bdf8;left:-90px;top:-120px}
+.b2{width:360px;height:360px;background:#fb7185;right:-100px;bottom:-140px;animation-delay:-4s}
+@keyframes flotte{to{transform:translate(40px,30px) scale(1.12)}}
+.sur{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;opacity:.9;margin:0 0 14px}
+.hero h1{font-size:clamp(2.2rem,8.5vw,4rem);max-width:12em;margin:0 auto 14px}
+.hero h1 span{color:var(--safran)}
+.sous{max-width:34em;margin:0 auto 24px;font-size:1.08rem;opacity:.95}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.blanc{background:#fff;color:#be123c;box-shadow:0 10px 26px #0004;padding:14px 24px}
+.contour{background:transparent;border:2px solid #fff9;box-shadow:none;padding:12px 22px}
+.puce{display:inline-block;margin:22px 0 0;padding:7px 16px;border-radius:30px;background:#ffffff26;font-weight:600;font-size:.9rem}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:960px;margin:-26px auto 0;padding:0 16px;position:relative}
+.tuiles button{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;color:var(--encre);box-shadow:0 14px 34px #1d4ed82e;padding:18px 10px;border-radius:16px}
+.tuiles button svg{color:#fff;background:var(--deg);padding:9px;width:46px;height:46px;border-radius:14px}
+@media print{.barre,.hero,.tuiles{display:none!important}header,.store,nav,form,.noprint,#verrou{display:none!important}}
 </style>
 </head>
 <body>
-<header><h1>Ma Plateforme — Boutiques, Livreurs, Services &amp; Emploi</h1><span id="statut">Chargement…</span> <button id="moncompte" class="clair">Se connecter</button></header>
-<div class="store"></div>
+<div class="barre"><div class="marque"><span class="logo">MP</span>Ma Plateforme</div><span id="statut">Chargement…</span><button id="moncompte" class="clair">Se connecter</button></div>
+<header class="hero"><div class="blob b1"></div><div class="blob b2"></div>
+<p class="sur">Boutiques · Livraison · Services · Emploi</p>
+<h1>Vendez. Livrez. Réparez. <span>Recrutez.</span></h1>
+<p class="sous">Publiez votre annonce en 2 minutes, ajoutez votre WhatsApp et partagez votre lien partout.</p>
+<div class="cta"><button class="blanc" data-va="boutiques">Publier une annonce</button><a class="btn contour" href="#rubriques">Voir les rubriques</a></div>
+<p class="puce">15 jours gratuits, puis 10 € par mois</p></header>
+<div class="tuiles" id="rubriques"><button data-va="boutiques"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>Boutiques</button><button data-va="livreurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M9 9H6"/></svg>Livreurs</button><button data-va="services"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 005 5l-9 9a2.1 2.1 0 01-3-3l9-9"/></svg>Bricolage</button><button data-va="chercheurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>Chercheurs d’emploi</button><button data-va="recruteurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg>Recruteurs</button></div>
 <nav></nav>
 <main>
 <section id="p-compte"><form id="compte">
