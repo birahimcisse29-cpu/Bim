@@ -71,7 +71,7 @@ dialog::backdrop{background:#1b1050cc}
 <h1>Vendez. Livrez. Réparez. <span>Recrutez.</span></h1>
 <p class="sous">Publiez votre annonce en 2 minutes, ajoutez votre WhatsApp et partagez votre lien partout.</p>
 <div class="cta"><button class="blanc" data-va="boutiques">Publier une annonce</button><a class="btn contour" href="#rubriques">Voir les rubriques</a></div>
-<p class="puce">15 jours gratuits, puis 10 € par mois</p></header>
+<p class="puce">15 jours gratuits, puis de 2 € à 5 € par mois</p></header>
 <div class="tuiles" id="rubriques"><button data-va="boutiques"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>Boutiques</button><button data-va="livreurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M9 9H6"/></svg>Livreurs</button><button data-va="services"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 005 5l-9 9a2.1 2.1 0 01-3-3l9-9"/></svg>Bricolage</button><button data-va="chercheurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>Chercheurs d’emploi</button><button data-va="recruteurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg>Recruteurs</button></div>
 <nav></nav>
 <main>
@@ -83,7 +83,7 @@ dialog::backdrop{background:#1b1050cc}
 <button name="connexion">Se connecter</button><button name="inscription" class="clair">Créer mon compte</button></div>
 <div id="co" hidden><p id="qui"></p><button type="button" id="sortir">Se déconnecter</button></div>
 </form></section>
-<div id="verrou" class="boite"><h3>Essai terminé</h3><p>Abonnez-vous pour continuer à publier : 10 € par mois.</p><button data-va="abonnement">Payer ou entrer ma clé</button></div>
+<div id="verrou" class="boite"><h3>Essai terminé</h3><p>Abonnez-vous à votre rubrique pour continuer à publier.</p><button data-va="abonnement">Payer ou entrer ma clé</button></div>
 <div id="pages"></div>
 <section id="p-factures"><form id="fact">
 <h2>Factures</h2>
@@ -97,14 +97,15 @@ dialog::backdrop{background:#1b1050cc}
 <button type="button" onclick="print()">Imprimer ou enregistrer en PDF</button>
 </form><div class="facture" id="apercu"></div></section>
 <section id="p-abonnement"><div class="boite">
-<h2>15 jours gratuits, puis 10 € par mois</h2>
-<p>Payez sur WhatsApp, recevez votre clé, collez-la ici.</p>
-<a class="btn wa" target="_blank" href="https://wa.me/32465332804?text=Bonjour%2C%20je%20veux%20payer%2010%20euros%20pour%20mon%20abonnement.">WhatsApp +32 465 33 28 04</a>
+<h2>15 jours gratuits, puis :</h2>
+<p><b>Boutiques</b> 5 € par mois<br><b>Recruteurs</b> 5 € par mois (voient tous les profils)<br><b>Bricolage</b> 3 € par mois<br><b>Livreurs</b> 2 € par mois<br><b>Chercheurs d’emploi</b> gratuit</p>
+<label>Votre rubrique<select id="rub"><option value="boutiques">Boutiques (5 €)</option><option value="recruteurs">Recruteurs (5 €)</option><option value="services">Bricolage (3 €)</option><option value="livreurs">Livreurs (2 €)</option></select></label>
+<p><a class="btn wa" id="payer" target="_blank" href="#">Payer sur WhatsApp +32 465 33 28 04</a></p>
 <label>Votre clé d’accès<input id="cle" placeholder="VIP30-…"></label><p><button id="activer">Activer ma clé</button></p>
 </div></section>
 <section id="p-admin"><div class="boite">
 <h2>Espace propriétaire</h2>
-<label>Code secret<input id="code" type="password"></label><p><button id="generer">Créer une clé de 30 jours</button></p>
+<label>Code secret<input id="code" type="password"></label><label>Rubrique de la clé<select id="rubcle"><option value="boutiques">Boutiques</option><option value="recruteurs">Recruteurs</option><option value="services">Bricolage</option><option value="livreurs">Livreurs</option></select></label><p><button id="generer">Créer une clé de 30 jours</button></p>
 <p class="prix" id="nouvelle"></p>
 </div></section>
 </main>
@@ -155,18 +156,23 @@ function aller(p){
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("actif",b.dataset.va===p));
 }
 document.querySelector("nav").innerHTML=Object.entries({...Object.fromEntries(Object.entries(CATS).map(([k,v])=>[k,v[0]])),factures:"Factures",abonnement:"Abonnement",admin:"Propriétaire"}).map(([k,n])=>`<button data-va="${k}">${n}</button>`).join("");
-$("pages").innerHTML=Object.entries(CATS).map(([k,c])=>`<section id="p-${k}"><h2>${c[0]}</h2><p><button class="clair" data-rubrique="${k}">Copier le lien de cette rubrique</button></p><form data-cat="${k}">
+$("pages").innerHTML=Object.entries(CATS).map(([k,c])=>`<section id="p-${k}"><h2>${c[0]}</h2>${k==="chercheurs"?"<p><b>Gratuit pour les chercheurs d’emploi.</b> Seuls les recruteurs abonnés voient les profils ; vous voyez uniquement le vôtre.</p>":""}${k==="recruteurs"?"<p>5 € par mois : publiez vos offres et consultez tous les profils des chercheurs d’emploi.</p>":""}<p><button class="clair" data-rubrique="${k}">Copier le lien de cette rubrique</button></p><form data-cat="${k}">
 <label>${c[1]}<input name="shop" required maxlength="80"></label>
 <label>${c[2]}<input name="title" required maxlength="120"></label>
 <label>${c[3]}<input name="price" type="number" min="0" step="0.01" required></label>
 <label>Votre numéro WhatsApp<input name="wa" type="tel" required maxlength="30" placeholder="+32 4… ou +221 7…"></label>
 <label>Description<textarea name="desc" rows="3" maxlength="600"></textarea></label>
-${k==="boutiques"?`<label>Photos (10 maximum, sélectionnez-en plusieurs)<input name="photos" type="file" accept="image/*" multiple></label>`:""}
+${["boutiques","livreurs","services"].includes(k)?`<label>Photos (10 maximum, sélectionnez-en plusieurs)<input name="photos" type="file" accept="image/*" multiple></label>`:""}
 <button>${c[4]}</button></form><div class="grille" id="l-${k}"></div></section>`).join("");
 function wa(n){
  let c=String(n).replace(/\D/g,"");
  if(c.startsWith("00"))c=c.slice(2);else if(c.startsWith("0"))c="32"+c.slice(1);
  return c?`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${c}">WhatsApp</a>`:"";
+}
+const PRIX={boutiques:5,livreurs:2,services:3,recruteurs:5,chercheurs:0};
+function lien_paiement(){
+ const p=$("rub").value,t=encodeURIComponent("Bonjour, je veux payer "+PRIX[p]+" euros pour la rubrique "+p+".");
+ $("payer").href="https://wa.me/32465332804?text="+t;
 }
 async function liste(k){
  try{
@@ -174,14 +180,14 @@ async function liste(k){
   $("l-"+k).innerHTML=l.map(a=>`<article class="fiche">${a.couverture?`<img class="couv" src="${x(a.couverture)}" alt="${x(a.title)}">`:""}
   <h3>${x(a.title)}</h3><div>${x(a.shop)}</div><div class="prix">${x(a.price)} €</div>
   <div class="actions">${wa(a.whatsapp)}<button data-voir="${a.id}">Voir ${a.nb>1?a.nb+" photos":""}</button><button class="clair" data-lien="${a.id}">Copier le lien</button></div></article>`).join("")||"<p>Aucune annonce. Publiez la première.</p>";
- }catch(e){$("l-"+k).innerHTML="<p>Chargement impossible. Rechargez la page.</p>"}
+ }catch(e){$("l-"+k).innerHTML=/Réservé/.test(e.message)?"<p><b>Réservé aux recruteurs abonnés (5 € par mois).</b> Les profils des chercheurs d’emploi sont visibles uniquement par les recruteurs.</p><button data-va=\"abonnement\">Voir les abonnements</button>":"<p>Chargement impossible. Rechargez la page.</p>"}
 }
 async function voir(id){
  const a=(await sb("voir",{p_id:id,p_appareil:moi}))[0],v=$("vue");
  if(!a)return alert("Cette annonce n’existe plus.");
  v.innerHTML=`<h2>${x(a.title)}</h2><div>${x(a.shop)}</div><div class="prix">${x(a.price)} €</div><p>${x(a.description)}</p>
  <div class="photos">${a.photos.map((p,i)=>`<div><img src="${x(p)}" alt="Photo ${i+1}">${a.mien?`<button class="rouge" data-retirer="${i+1}">Retirer</button>`:""}</div>`).join("")}</div>
- ${a.mien&&a.section==="boutiques"?`<label>Ajouter des photos<input type="file" id="plus" accept="image/*" multiple></label>`:""}
+ ${a.mien&&["boutiques","livreurs","services"].includes(a.section)?`<label>Ajouter des photos<input type="file" id="plus" accept="image/*" multiple></label>`:""}
  <p class="actions">${wa(a.whatsapp)}<button class="clair" data-lien="${a.id}">Copier le lien</button>${a.mien?`<button class="rouge" data-suppr>Supprimer l’annonce</button>`:""}<button id="fermer">Fermer</button></p>`;
  v.dataset.id=a.id;v.dataset.cat=a.section;v.dataset.nb=a.photos.length;
  if(!v.open)v.showModal();
@@ -231,8 +237,8 @@ document.addEventListener("click",async ev=>{
   if(b.id==="fermer")v.close();
   if(d.retirer){await sb("retirer_photo",{p_appareil:moi,p_id:v.dataset.id,p_rang:+d.retirer});await voir(v.dataset.id);liste(v.dataset.cat)}
   if("suppr" in d&&confirm("Supprimer cette annonce ?")){await sb("supprimer3",{p_appareil:moi,p_id:v.dataset.id});v.close();liste(v.dataset.cat)}
-  if(b.id==="activer"&&exiger()){await sb("activer_cle",{p_cle:$("cle").value,p_appareil:moi});alert("Clé activée pour 30 jours !");statut()}
-  if(b.id==="generer")$("nouvelle").textContent=await sb("generer_cle",{p_secret:$("code").value});
+  if(b.id==="activer"&&exiger()){await sb("activer_cle2",{p_cle:$("cle").value,p_appareil:moi});alert("Clé activée pour 30 jours !");statut()}
+  if(b.id==="generer")$("nouvelle").textContent=await sb("generer_cle2",{p_secret:$("code").value,p_section:$("rubcle").value});
  }catch(e){alert(e.message)}
 });
 $("vue").addEventListener("change",async ev=>{
@@ -249,11 +255,11 @@ function facture(){
 $("fact").addEventListener("input",facture);
 async function statut(){
  if(!ses){$("statut").textContent="15 jours gratuits";$("verrou").style.display="none";return}
- const debut=Date.parse(ses.user.created_at)||Date.now();
- let fin=0;try{const d=await sb("statut_acces",{p_appareil:moi});if(d)fin=Date.parse(d)}catch(e){}
- const n=Date.now(),j=t=>Math.ceil((t-n)/864e5),essai=debut+15*864e5;
- $("statut").textContent=fin>n?`Abonnement actif : ${j(fin)} jours`:essai>n?`Essai gratuit : ${j(essai)} jours`:"Essai terminé";
- $("verrou").style.display=fin>n||essai>n?"none":"block";
+ const debut=Date.parse(ses.user.created_at)||Date.now(),essai=debut+15*864e5,n=Date.now();
+ let actifs=[];try{actifs=await sb("statut_acces2",{p_appareil:moi})}catch(e){}
+ const noms={boutiques:"Boutiques",livreurs:"Livreurs",services:"Bricolage",recruteurs:"Recruteurs"};
+ $("statut").textContent=actifs.length?"Abonné : "+actifs.map(a=>noms[a.section]).join(", "):essai>n?"Essai gratuit : "+Math.ceil((essai-n)/864e5)+" jours":"Essai terminé";
+ $("verrou").style.display=actifs.length||essai>n?"none":"block";
 }
 const retour=new URLSearchParams(location.hash.slice(1));
 async function demarrer(){
@@ -264,7 +270,7 @@ async function demarrer(){
  compte();statut();
 }
 auth("settings").then(j=>{$("google").hidden=!j.external.google}).catch(()=>{});
-aller("boutiques");facture();demarrer();Object.keys(CATS).forEach(liste);
+aller("boutiques");facture();demarrer();lien_paiement();document.addEventListener("change",e=>{if(e.target.id==="rub")lien_paiement()});Object.keys(CATS).forEach(liste);
 const h=retour.get("access_token")?"":location.hash.slice(1);
 if(CATS[h])aller(h);else if(h)voir(h).then(()=>{if($("vue").dataset.cat)aller($("vue").dataset.cat)}).catch(()=>{});
 </script>
