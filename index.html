@@ -5,109 +5,75 @@
 <title>Ma Plateforme — Boutiques, Livreurs, Services & Emploi</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
 <style>
-:root{--bleu:#1d4ed8;--rouge:#e11d48;--vert:#1d4ed8;--safran:#ffd23f;--fond:#f4f5fb;--encre:#141a33;--wa:#157f41;--deg:linear-gradient(135deg,#1d4ed8 0%,#6d28d9 52%,#e11d48 100%)}
+:root{--bleu:#1d4ed8;--rouge:#e11d48;--encre:#141a33;--wa:#157f41;--safran:#ffd23f;--deg:linear-gradient(135deg,#1d4ed8 0%,#6d28d9 52%,#e11d48 100%)}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(900px 500px at 0 0,#dbe5ff,transparent),radial-gradient(900px 500px at 100% 0,#ffdce4,transparent),var(--fond);background-attachment:fixed;color:var(--encre);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif}
+body{margin:0;background:linear-gradient(#eef1ff,#fff0f4) fixed;color:var(--encre);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif}
 h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 10px}
-header{background:var(--deg);color:#fff;padding:30px 18px 26px;box-shadow:0 10px 30px #6d28d955}
-header h1{font-size:clamp(1.9rem,7vw,3rem);max-width:14em}
-#statut{display:inline-block;background:var(--safran);color:var(--encre);padding:5px 12px;border-radius:20px;font-weight:700;font-size:.9rem}
-.store{height:18px;background:radial-gradient(circle at 50% 0,#e11d48 17px,transparent 18px) 0 0/36px 18px;filter:drop-shadow(0 4px 4px #0002)}
-nav{margin-top:14px;display:flex;gap:8px;overflow-x:auto;padding:12px 18px;position:sticky;top:0;background:var(--fond);z-index:2}
-button,.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;background:var(--deg);color:#fff;text-decoration:none;display:inline-block;box-shadow:0 6px 16px #6d28d940;transition:transform .15s}
+label{display:block;font-weight:700;margin-top:12px;color:var(--encre)}
+input,textarea,select{width:100%;padding:11px;margin-top:4px;border:2px solid #c9d4fb;border-radius:10px;font:inherit;background:#fff;color:var(--encre)}
+:focus-visible{outline:3px solid var(--safran);outline-offset:2px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;background:var(--deg);color:#fff;text-decoration:none;display:inline-block;box-shadow:0 8px 20px #6d28d94d;transition:transform .15s}
 button:hover,.btn:hover{transform:translateY(-2px)}
+.wa{background:var(--wa);box-shadow:none}
+.clair{background:#fff;color:var(--bleu);border:2px solid var(--bleu);box-shadow:none}
+.rouge{background:#b42318;box-shadow:none}
+.lienrub{width:100%;padding:14px;font-size:1rem;margin:4px 0 14px}
+.barre{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#0b1030;color:#fff;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.marque{display:flex;align-items:center;gap:10px;font:800 1.1rem 'Bricolage Grotesque',sans-serif;margin-right:auto}
+.logo{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--deg);font-size:.9rem}
+#statut{background:#ffffff26;color:#fff;font-size:.82rem;padding:6px 12px;border-radius:20px;font-weight:700}
+.barre .clair{padding:8px 14px}
+.hero{position:relative;overflow:hidden;background:var(--deg);color:#fff;padding:64px 20px 100px;text-align:center}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
+.hero::before{width:380px;height:380px;background:#38bdf8;left:-120px;top:-140px}
+.hero::after{width:400px;height:400px;background:#fb7185;right:-130px;bottom:-170px}
+.hero>*{position:relative}
+.sur{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin:0 0 14px}
+.hero h1{font-size:clamp(2.2rem,8.5vw,4rem);max-width:12em;margin:0 auto 14px;text-shadow:0 6px 30px #0005}
+.hero h1 span{color:var(--safran)}
+.sous{max-width:34em;margin:0 auto 24px;font-size:1.08rem}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.blanc{background:#fff;color:#be123c;box-shadow:0 10px 26px #0004;padding:14px 24px}
+.contour{background:transparent;border:2px solid #fffa;box-shadow:none;padding:12px 22px}
+.puce{display:inline-block;margin:22px 0 0;padding:7px 16px;border-radius:30px;background:#ffffff2e;font-weight:700;font-size:.9rem}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:960px;margin:-48px auto 0;padding:0 16px;position:relative}
+.tuiles button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 10px;border-radius:18px;font-size:1rem;box-shadow:0 16px 34px #6d28d94d}
+.tuiles button svg{background:#ffffff38;padding:9px;width:46px;height:46px;border-radius:14px;color:#fff}
+.vitrine{max-width:960px;margin:44px auto;padding:0 16px;text-align:center}
+.vitrine h2{font-size:clamp(1.6rem,5vw,2.3rem);margin:34px 0 18px}
+.cadre{border-radius:24px;padding:8px;background:var(--deg);box-shadow:0 24px 50px #6d28d94d}
+.cadre video{width:100%;border-radius:18px;display:block;background:#0b1030;max-height:70vh}
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
+.carte{background:#fff;border-radius:20px;padding:22px 16px;box-shadow:0 12px 30px #1d4ed824}
+.carte b{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 10px;border-radius:50%;background:var(--deg);color:#fff}
+.carte p{margin:4px 0}
+.tarifs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.tarif{background:var(--deg);color:#fff;border-radius:20px;padding:22px 14px;box-shadow:0 16px 34px #6d28d94d}
+.tarif h3{color:#fff;font-size:1.05rem}.tarif p{margin:2px 0}
+.tarif .gros{font:800 2.2rem 'Bricolage Grotesque',sans-serif}
+.petit{margin-top:18px;font-weight:700}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;position:sticky;top:56px;z-index:4;background:#eef1ffee;backdrop-filter:blur(8px)}
 nav button{white-space:nowrap;background:#fff;color:var(--bleu);border:2px solid #c9d4fb;box-shadow:none}
 nav button.actif{background:var(--deg);color:#fff;border-color:transparent}
-.wa{background:var(--wa)}.clair{background:#e8ecff;color:var(--bleu);box-shadow:none}.rouge{background:#b42318}
-main{max-width:960px;margin:auto;padding:8px 16px 60px}
+main{max-width:960px;margin:12px auto 40px;padding:0 16px}
 section{display:none}section.actif{display:block}
-form,.boite{background:#fff;border-radius:20px;padding:20px;margin-bottom:22px;box-shadow:0 12px 34px #1d4ed81f;border-top:6px solid;border-image:var(--deg) 1;border-radius:0 0 20px 20px}
-label{display:block;font-weight:700;margin-top:12px}
-input,textarea,select{width:100%;padding:11px;margin-top:4px;border:2px solid #cfdcd4;border-radius:10px;font:inherit}
+form,.boite{background:#fff;border-radius:20px;padding:20px;margin-bottom:22px;box-shadow:0 12px 34px #1d4ed81f;border-top:6px solid var(--bleu)}
 form button{margin-top:16px;width:100%}
-:focus-visible{outline:3px solid var(--safran);outline-offset:2px}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.fiche{background:#fff;border-radius:18px;overflow:hidden;padding-bottom:14px;box-shadow:0 10px 26px #1d4ed824;transition:transform .2s}.fiche:hover{transform:translateY(-4px)}
-.fiche>*{margin:8px 14px 0}
-.fiche>.couv{margin:0;width:100%;aspect-ratio:1;object-fit:cover;display:block}
-.prix{font:800 1.4rem 'Bricolage Grotesque',sans-serif;background:var(--deg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fiche{background:#fff;border-radius:18px;overflow:hidden;padding-bottom:14px;box-shadow:0 10px 26px #1d4ed824}
+.fiche>*{margin:8px 14px 0}.fiche>.couv{margin:0;width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.prix{font:800 1.4rem 'Bricolage Grotesque',sans-serif;color:var(--bleu)}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
 dialog{width:min(640px,94vw);max-height:90vh;border:0;border-radius:18px;padding:18px}
 dialog::backdrop{background:#1b1050cc}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
-.photos img{width:100%;border-radius:10px;display:block}
-.photos button{width:100%;margin-top:4px;padding:6px}
+.photos img{width:100%;border-radius:10px;display:block}.photos button{width:100%;margin-top:4px;padding:6px}
 #verrou{display:none}
 .facture{border:2px solid var(--encre);border-radius:12px;padding:18px;background:#fff}
-
-.barre{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#0b1030;color:#fff;flex-wrap:wrap}
-.marque{display:flex;align-items:center;gap:10px;font:800 1.1rem 'Bricolage Grotesque',sans-serif;margin-right:auto}
-.logo{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--deg);font-size:.9rem}
-#statut{background:#ffffff1f;color:#fff;font-size:.8rem;padding:5px 12px}
-.hero{position:relative;overflow:hidden;background:var(--deg);color:#fff;padding:52px 20px 46px;text-align:center;box-shadow:none}
-.hero>*{position:relative}
-.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:flotte 9s ease-in-out infinite alternate}
-.b1{width:340px;height:340px;background:#38bdf8;left:-90px;top:-120px}
-.b2{width:360px;height:360px;background:#fb7185;right:-100px;bottom:-140px;animation-delay:-4s}
-@keyframes flotte{to{transform:translate(40px,30px) scale(1.12)}}
-.sur{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;opacity:.9;margin:0 0 14px}
-.hero h1{font-size:clamp(2.2rem,8.5vw,4rem);max-width:12em;margin:0 auto 14px}
-.hero h1 span{color:var(--safran)}
-.sous{max-width:34em;margin:0 auto 24px;font-size:1.08rem;opacity:.95}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.blanc{background:#fff;color:#be123c;box-shadow:0 10px 26px #0004;padding:14px 24px}
-.contour{background:transparent;border:2px solid #fff9;box-shadow:none;padding:12px 22px}
-.puce{display:inline-block;margin:22px 0 0;padding:7px 16px;border-radius:30px;background:#ffffff26;font-weight:600;font-size:.9rem}
-.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:960px;margin:-26px auto 0;padding:0 16px;position:relative}
-.tuiles button{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;color:var(--encre);box-shadow:0 14px 34px #1d4ed82e;padding:18px 10px;border-radius:16px}
-.tuiles button svg{color:#fff;background:var(--deg);padding:9px;width:46px;height:46px;border-radius:14px}
-
-.fond3d{position:fixed;inset:0;z-index:-1;overflow:hidden;perspective:900px;pointer-events:none;transition:transform .2s}
-.cube{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:spin 24s linear infinite}
-.cube i{position:absolute;inset:0;border:1px solid #ffffffaa;background:linear-gradient(135deg,#1d4ed84d,#e11d4840);box-shadow:inset 0 0 30px #ffffff55}
-.cube i:nth-child(1){transform:translateZ(calc(var(--s)/2))}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
-.cube i:nth-child(3){transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
-.cube i:nth-child(5){transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
-@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
-.bulle{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0,#a5b4fc66 22%,#e11d4833 70%,transparent 72%);animation:flotte 10s ease-in-out infinite alternate}
-.pile{position:relative;height:230px;max-width:520px;margin:34px auto 0;perspective:900px;transform-style:preserve-3d}
-.pile div{position:absolute;width:200px;padding:14px;border-radius:18px;background:#ffffffee;color:var(--encre);text-align:left;box-shadow:0 24px 50px #0006;animation:flotte 6s ease-in-out infinite alternate}
-.pile b{display:block}.pile i{display:block;height:76px;margin:8px 0;border-radius:12px;background:var(--deg)}.pile span{font-weight:800;color:var(--bleu)}
-.pile .c1{left:4%;top:20px;transform:rotateY(22deg) rotateX(6deg)}.pile .c2{left:34%;top:0;transform:rotateY(-6deg) translateZ(40px);z-index:2}.pile .c3{right:4%;top:28px;transform:rotateY(-24deg) rotateX(6deg)}
-.vitrine{max-width:960px;margin:40px auto;padding:0 16px;text-align:center}
-.vitrine h2{font-size:clamp(1.6rem,5vw,2.4rem);margin:34px 0 18px}
-.cadre{border-radius:24px;padding:8px;background:var(--deg);box-shadow:0 30px 60px #6d28d955;transform:perspective(1200px) rotateX(3deg)}
-.cadre video{width:100%;border-radius:18px;display:block;background:#0b1030;max-height:70vh}
-.etapes,.tarifs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.tilt{background:#ffffffd9;backdrop-filter:blur(8px);border:1px solid #fff;border-radius:20px;padding:20px 14px;box-shadow:0 14px 34px #1d4ed82e;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s}
-.tilt b{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 8px;border-radius:50%;background:var(--deg);color:#fff}
-.tilt h3{font-size:1.05rem}.tilt p{margin:4px 0}
-.gros{font:800 2rem 'Bricolage Grotesque',sans-serif;background:var(--deg);-webkit-background-clip:text;background-clip:text;color:transparent}
-.vedette{outline:3px solid var(--bleu)}.petit{margin-top:18px;font-weight:600}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-html.gl .fond3d{display:none}
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-body{background:linear-gradient(160deg,#080c2a,#25104f 55%,#4a0f2b) fixed!important}
-.hero{background:transparent!important;box-shadow:none!important;min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:70px 20px 110px}
-.hero>*{animation:monte .9s both}.hero>*:nth-child(2){animation-delay:.1s}.hero>*:nth-child(3){animation-delay:.2s}.hero>*:nth-child(4){animation-delay:.3s}.hero>*:nth-child(5){animation-delay:.4s}
-@keyframes monte{from{opacity:0;transform:translateY(30px)}}
-.hero h1{text-shadow:0 8px 40px #0008}
-.tuiles{margin-top:-70px}
-.tuiles button{background:#ffffffe6;backdrop-filter:blur(10px);transition:transform .2s}
-.tuiles button:hover{transform:translateY(-6px) scale(1.03)}
-.vitrine h2,.vitrine .petit{color:#fff}
-.tilt{opacity:0;translate:0 40px;transition:transform .15s,opacity .7s,translate .7s}
-.tilt.vu{opacity:1;translate:0 0}
-nav{background:#0b1030cc!important;backdrop-filter:blur(12px);border-radius:0}
-main{background:#f4f5fb;border-radius:28px;padding:20px 16px 50px!important;margin:24px auto 40px;box-shadow:0 30px 80px #0008}
-.barre{background:#080c2acc;backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
-@media print{#gl{display:none!important}.fond3d,.vitrine{display:none!important}.barre,.hero,.tuiles{display:none!important}header,.store,nav,form,.noprint,#verrou{display:none!important}}
+@media print{.barre,.hero,.tuiles,.vitrine,nav,form,.noprint,#verrou{display:none!important}body{background:#fff}}
 </style>
 </head>
 <body>
-<canvas id="gl" aria-hidden="true"></canvas>
-<div class="fond3d" aria-hidden="true"><div class="cube" style="--s:120px;left:6%;top:18%"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube" style="--s:80px;right:8%;top:48%;animation-duration:30s"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube" style="--s:150px;left:60%;top:82%;animation-duration:36s"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="bulle" style="width:260px;height:260px;left:78%;top:10%"></div><div class="bulle" style="width:180px;height:180px;left:-3%;top:58%"></div><div class="bulle" style="width:120px;height:120px;left:40%;top:30%"></div></div>
 <div class="barre"><div class="marque"><span class="logo">MP</span>Ma Plateforme</div><span id="statut">Chargement…</span><button id="moncompte" class="clair">Se connecter</button></div>
 <header class="hero">
 <p class="sur">Boutiques · Livraison · Services · Emploi</p>
@@ -115,9 +81,14 @@ main{background:#f4f5fb;border-radius:28px;padding:20px 16px 50px!important;marg
 <p class="sous">Publiez votre annonce en 2 minutes, ajoutez votre WhatsApp et partagez votre lien partout.</p>
 <div class="cta"><button class="blanc" data-va="boutiques">Publier une annonce</button><a class="btn contour" href="#video">Voir la vidéo</a></div>
 <p class="puce">15 jours gratuits, puis de 2 € à 5 € par mois</p>
+</header>
+<div class="tuiles" id="rubriques"><button data-va="boutiques"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>Boutiques</button><button data-va="livreurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M9 9H6"/></svg>Livreurs</button><button data-va="services"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 005 5l-9 9a2.1 2.1 0 01-3-3l9-9"/></svg>Bricolage</button><button data-va="chercheurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>Chercheurs d’emploi</button><button data-va="recruteurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg>Recruteurs</button></div>
+<div class="vitrine" id="video"><h2>Comprendre le site en 35 secondes</h2>
+<div class="cadre"><video src="demo.mp4" controls playsinline preload="metadata" muted></video></div>
+<div class="etapes"><div class="carte"><b>1</b><h3>Créez votre compte</h3><p>E-mail ou Google, 15 jours gratuits.</p></div><div class="carte"><b>2</b><h3>Publiez votre annonce</h3><p>Photos, prix, WhatsApp et lien à partager.</p></div><div class="carte"><b>3</b><h3>Soyez contacté</h3><p>Les clients vous écrivent directement sur WhatsApp.</p></div></div>
 <h2>Des prix simples</h2>
-<div class="tarifs"><div class="tilt"><h3>Livreurs</h3><p class="gros">2 €</p><p>par mois</p></div><div class="tilt"><h3>Bricolage</h3><p class="gros">3 €</p><p>par mois</p></div><div class="tilt vedette"><h3>Boutiques</h3><p class="gros">3,99 €</p><p>par mois</p></div><div class="tilt"><h3>Chercheurs d’emploi</h3><p class="gros">3,99 €</p><p>par mois</p></div><div class="tilt"><h3>Recruteurs</h3><p class="gros">5 €</p><p>par mois + profils</p></div></div>
-<p class="petit">15 jours gratuits pour tout le monde. Paiement simple par WhatsApp.</p></div>
+<div class="tarifs"><div class="tarif"><h3>Livreurs</h3><p class="gros">2 €</p><p>par mois</p></div><div class="tarif"><h3>Bricolage</h3><p class="gros">3 €</p><p>par mois</p></div><div class="tarif"><h3>Boutiques</h3><p class="gros">3,99 €</p><p>par mois</p></div><div class="tarif"><h3>Chercheurs d’emploi</h3><p class="gros">3,99 €</p><p>par mois</p></div><div class="tarif"><h3>Recruteurs</h3><p class="gros">5 €</p><p>par mois + profils</p></div></div>
+<p class="petit">15 jours gratuits pour tout le monde.</p></div>
 <nav></nav>
 <main>
 <section id="p-compte"><form id="compte">
@@ -201,7 +172,7 @@ function aller(p){
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("actif",b.dataset.va===p));
 }
 document.querySelector("nav").innerHTML=Object.entries({...Object.fromEntries(Object.entries(CATS).map(([k,v])=>[k,v[0]])),factures:"Factures",abonnement:"Abonnement",admin:"Propriétaire"}).map(([k,n])=>`<button data-va="${k}">${n}</button>`).join("");
-$("pages").innerHTML=Object.entries(CATS).map(([k,c])=>`<section id="p-${k}"><h2>${c[0]}</h2>${k==="chercheurs"?"<p><b>3,99 € par mois après les 15 jours gratuits.</b> Seuls les recruteurs abonnés voient les profils ; vous voyez uniquement le vôtre.</p>":""}${k==="recruteurs"?"<p>5 € par mois : publiez vos offres et consultez tous les profils des chercheurs d’emploi.</p>":""}<p><button class="clair" data-rubrique="${k}">Copier le lien de cette rubrique</button></p><form data-cat="${k}">
+$("pages").innerHTML=Object.entries(CATS).map(([k,c])=>`<section id="p-${k}"><h2>${c[0]}</h2>${k==="chercheurs"?"<p><b>3,99 € par mois après les 15 jours gratuits.</b> Seuls les recruteurs abonnés voient les profils ; vous voyez uniquement le vôtre.</p>":""}${k==="recruteurs"?"<p>5 € par mois : publiez vos offres et consultez tous les profils des chercheurs d’emploi.</p>":""}<p><button class="lienrub" data-rubrique="${k}">Copier le lien de cette rubrique</button></p><form data-cat="${k}">
 <label>${c[1]}<input name="shop" required maxlength="80"></label>
 <label>${c[2]}<input name="title" required maxlength="120"></label>
 <label>${c[3]}<input name="price" type="number" min="0" step="0.01" required></label>
@@ -306,54 +277,6 @@ async function statut(){
  $("statut").textContent=actifs.length?"Abonné : "+actifs.map(a=>noms[a.section]).join(", "):essai>n?"Essai gratuit : "+Math.ceil((essai-n)/864e5)+" jours":"Essai terminé";
  $("verrou").style.display=actifs.length||essai>n?"none":"block";
 }
-document.addEventListener("pointermove",e=>{
- const f=document.querySelector(".fond3d");f.style.transform="rotateY("+((e.clientX/innerWidth-.5)*8)+"deg) rotateX("+((.5-e.clientY/innerHeight)*8)+"deg)";
- const t=e.target.closest&&e.target.closest(".tilt");
- if(t){const b=t.getBoundingClientRect();t.style.setProperty("--ry",((e.clientX-b.left)/b.width-.5)*14+"deg");t.style.setProperty("--rx",(.5-(e.clientY-b.top)/b.height)*14+"deg")}
-});
-document.addEventListener("pointerout",e=>{const t=e.target.closest&&e.target.closest(".tilt");if(t){t.style.setProperty("--rx","0deg");t.style.setProperty("--ry","0deg")}});
-
-(function(){
- const io=new IntersectionObserver(e=>e.forEach(i=>{if(i.isIntersecting)i.target.classList.add("vu")}),{threshold:.15});
- document.querySelectorAll(".tilt").forEach((t,k)=>{t.style.transitionDelay=(k%5)*80+"ms,0s,"+(k%5)*80+"ms";io.observe(t)});
- function scene(){
-  if(!window.THREE)return;
-  try{
-   const mob=innerWidth<700,c=$("gl"),R=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:!mob});
-   R.setPixelRatio(Math.min(devicePixelRatio,mob?1.5:2));
-   const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(50,1,.1,100);C.position.z=10;
-   S.add(new THREE.AmbientLight(0xffffff,.55));
-   const a=new THREE.PointLight(0x3b82f6,2.4,60),b=new THREE.PointLight(0xf43f5e,2.4,60);
-   a.position.set(-7,4,7);b.position.set(7,-3,6);S.add(a,b);
-   const geos=[new THREE.IcosahedronGeometry(1.3,0),new THREE.TorusKnotGeometry(.8,.28,120,16),new THREE.OctahedronGeometry(1.2,0),new THREE.TorusGeometry(.95,.32,16,48),new THREE.BoxGeometry(1.5,1.5,1.5),new THREE.SphereGeometry(1,32,24)];
-   const cols=[0x3b82f6,0x8b5cf6,0xf43f5e,0x38bdf8,0xe879f9];
-   const objs=[],N=mob?11:18;
-   for(let i=0;i<N;i++){
-    const m=new THREE.Mesh(geos[i%6],new THREE.MeshPhysicalMaterial({color:cols[i%5],metalness:.25,roughness:.06,clearcoat:1,transparent:true,opacity:.8,emissive:cols[i%5],emissiveIntensity:.18}));
-    const big=i===0;
-    m.position.set(big?(mob?0:3.2):(Math.random()-.5)*(mob?9:16),big?0:-1-Math.random()*38,(Math.random()-.5)*5-(big?0:1));
-    m.scale.setScalar(big?(mob?1.6:2.3):.5+Math.random()*.9);
-    m.userData={s:.2+Math.random()*.5,f:Math.random()*6};S.add(m);objs.push(m);
-   }
-   const P=new Float32Array(900);for(let i=0;i<900;i+=3){P[i]=(Math.random()-.5)*34;P[i+1]=-Math.random()*45+4;P[i+2]=(Math.random()-.5)*20-4}
-   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(P,3));
-   S.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:.07,transparent:true,opacity:.8})));
-   let mx=0,my=0,sy=0,cy=0,t0=performance.now();
-   addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-   function taille(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}
-   addEventListener("resize",taille);taille();
-   (function boucle(t){
-    requestAnimationFrame(boucle);if(document.hidden)return;
-    const d=(t-t0)/1000;sy=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);
-    cy+=(-sy*36-cy)*.07;C.position.y=cy;C.position.x+=(mx*2-C.position.x)*.05;C.lookAt(C.position.x*.3,cy,0);
-    objs.forEach(o=>{o.rotation.x=d*o.userData.s;o.rotation.y=d*o.userData.s*1.3;o.position.x+=Math.sin(d+o.userData.f)*.002});
-    a.position.y=cy+4;b.position.y=cy-3;R.render(S,C);
-   })(t0);
-   document.documentElement.classList.add("gl");
-  }catch(e){console.warn("3D indisponible",e)}
- }
- const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";sc.onload=scene;document.head.appendChild(sc);
-})();
 const retour=new URLSearchParams(location.hash.slice(1));
 async function demarrer(){
  if(retour.get("access_token")){
