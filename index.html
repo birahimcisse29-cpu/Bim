@@ -59,6 +59,7 @@ main{max-width:960px;margin:12px auto 40px;padding:0 16px}
 section{display:none}section.actif{display:block}
 form,.boite{background:#fff;border-radius:20px;padding:20px;margin-bottom:22px;box-shadow:0 12px 34px #1d4ed81f;border-top:6px solid var(--bleu)}
 form button{margin-top:16px;width:100%}
+.recherche{display:flex;gap:8px;margin:12px 0 18px}.recherche input{margin:0}.recherche button{white-space:nowrap}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .fiche{background:#fff;border-radius:18px;overflow:hidden;padding-bottom:14px;box-shadow:0 10px 26px #1d4ed824}
 .fiche>*{margin:8px 14px 0}.fiche>.couv{margin:0;width:100%;aspect-ratio:1;object-fit:cover;display:block}
@@ -82,7 +83,7 @@ dialog::backdrop{background:#1b1050cc}
 <div class="cta"><button class="blanc" data-va="boutiques">Publier une annonce</button><a class="btn contour" href="#video">Voir la vidéo</a></div>
 <p class="puce">15 jours gratuits, puis de 2 € à 5 € par mois</p>
 </header>
-<div class="tuiles" id="rubriques"><button data-va="boutiques"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>Boutiques</button><button data-va="livreurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M9 9H6"/></svg>Livreurs</button><button data-va="services"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 005 5l-9 9a2.1 2.1 0 01-3-3l9-9"/></svg>Bricolage</button><button data-va="chercheurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>Chercheurs d’emploi</button><button data-va="recruteurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg>Recruteurs</button></div>
+<div class="tuiles" id="rubriques"><button data-va="boutiques"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>Boutiques</button><button data-va="livreurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M9 9H6"/></svg>Livreurs</button><button data-va="services"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 005 5l-9 9a2.1 2.1 0 01-3-3l9-9"/></svg>Bricolage</button><button data-va="chercheurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>Chercheurs d’emploi</button><button data-va="recruteurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg>Recruteurs</button><button data-va="profils"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.5 3.200-5.500 6.500-5.500s5.800 2 6.500 5.500M16 11l5 0M16 15l5 0"/></svg>Voir les profils</button></div>
 <div class="vitrine" id="video"><h2>Comprendre le site en 35 secondes</h2>
 <div class="cadre"><video src="demo.mp4" controls playsinline preload="metadata" muted></video></div>
 <div class="etapes"><div class="carte"><b>1</b><h3>Créez votre compte</h3><p>E-mail ou Google, 15 jours gratuits.</p></div><div class="carte"><b>2</b><h3>Publiez votre annonce</h3><p>Photos, prix, WhatsApp et lien à partager.</p></div><div class="carte"><b>3</b><h3>Soyez contacté</h3><p>Les clients vous écrivent directement sur WhatsApp.</p></div></div>
@@ -101,6 +102,10 @@ dialog::backdrop{background:#1b1050cc}
 </form></section>
 <div id="verrou" class="boite"><h3>Essai terminé</h3><p>Abonnez-vous à votre rubrique pour continuer à publier.</p><button data-va="abonnement">Payer ou entrer ma clé</button></div>
 <div id="pages"></div>
+<section id="p-profils"><h2>Profils des chercheurs d’emploi</h2>
+<p>Espace réservé aux recruteurs. Tapez un métier ou une compétence : cybersécurité, ressources humaines, comptabilité…</p>
+<div class="recherche"><input id="q" type="search" placeholder="Rechercher : cybersécurité, RH, vendeur…"><button id="lancer">Rechercher</button></div>
+<div class="grille" id="l-profils"></div></section>
 <section id="p-factures"><form id="fact">
 <h2>Factures</h2>
 <label>Votre entreprise<input name="biz" value="Ma Boutique"></label>
@@ -171,13 +176,14 @@ function aller(p){
  document.querySelectorAll("section").forEach(s=>s.classList.toggle("actif",s.id==="p-"+p));
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("actif",b.dataset.va===p));
 }
-document.querySelector("nav").innerHTML=Object.entries({...Object.fromEntries(Object.entries(CATS).map(([k,v])=>[k,v[0]])),factures:"Factures",abonnement:"Abonnement",admin:"Propriétaire"}).map(([k,n])=>`<button data-va="${k}">${n}</button>`).join("");
+document.querySelector("nav").innerHTML=Object.entries({...Object.fromEntries(Object.entries(CATS).map(([k,v])=>[k,v[0]])),profils:"Profils (recruteurs)",factures:"Factures",abonnement:"Abonnement",admin:"Propriétaire"}).map(([k,n])=>`<button data-va="${k}">${n}</button>`).join("");
 $("pages").innerHTML=Object.entries(CATS).map(([k,c])=>`<section id="p-${k}"><h2>${c[0]}</h2>${k==="chercheurs"?"<p><b>3,99 € par mois après les 15 jours gratuits.</b> Seuls les recruteurs abonnés voient les profils ; vous voyez uniquement le vôtre.</p>":""}${k==="recruteurs"?"<p>5 € par mois : publiez vos offres et consultez tous les profils des chercheurs d’emploi.</p>":""}<p><button class="lienrub" data-rubrique="${k}">Copier le lien de cette rubrique</button></p><form data-cat="${k}">
 <label>${c[1]}<input name="shop" required maxlength="80"></label>
 <label>${c[2]}<input name="title" required maxlength="120"></label>
 <label>${c[3]}<input name="price" type="number" min="0" step="0.01" required></label>
 <label>Votre numéro WhatsApp<input name="wa" type="tel" required maxlength="30" placeholder="+32 4… ou +221 7…"></label>
-<label>Description<textarea name="desc" rows="3" maxlength="600"></textarea></label>
+<label>${k==="chercheurs"?"Votre CV (parcours, compétences, expériences)":"Description"}<textarea name="desc" rows="${k==="chercheurs"?8:3}" maxlength="${k==="chercheurs"?5000:600}"></textarea></label>
+${k==="chercheurs"?`<label>CV en PDF (facultatif, 1,5 Mo maximum)<input name="cv" type="file" accept="application/pdf"></label>`:""}
 ${["boutiques","livreurs","services"].includes(k)?`<label>Photos (10 maximum, sélectionnez-en plusieurs)<input name="photos" type="file" accept="image/*" multiple></label>`:""}
 <button>${c[4]}</button></form><div class="grille" id="l-${k}"></div></section>`).join("");
 function wa(n){
@@ -190,19 +196,35 @@ function lien_paiement(){
  const p=$("rub").value,t=encodeURIComponent("Bonjour, je veux payer "+PRIX[p]+" euros pour la rubrique "+p+".");
  $("payer").href="https://wa.me/32465332804?text="+t;
 }
+function cartes(l){return l.map(a=>`<article class="fiche">${a.couverture?`<img class="couv" src="${x(a.couverture)}" alt="${x(a.title)}">`:""}
+  <h3>${x(a.title)}</h3><div>${x(a.shop)}</div><div class="prix">${x(a.price)} €</div>
+  <div class="actions">${wa(a.whatsapp)}<button data-voir="${a.id}">Voir ${a.nb>1?a.nb+" photos":""}</button><button class="clair" data-lien="${a.id}">Copier le lien</button></div></article>`).join("")}
 async function liste(k){
  try{
   const l=await sb("lister3",{p_section:k});
-  $("l-"+k).innerHTML=l.map(a=>`<article class="fiche">${a.couverture?`<img class="couv" src="${x(a.couverture)}" alt="${x(a.title)}">`:""}
-  <h3>${x(a.title)}</h3><div>${x(a.shop)}</div><div class="prix">${x(a.price)} €</div>
-  <div class="actions">${wa(a.whatsapp)}<button data-voir="${a.id}">Voir ${a.nb>1?a.nb+" photos":""}</button><button class="clair" data-lien="${a.id}">Copier le lien</button></div></article>`).join("")||"<p>Aucune annonce. Publiez la première.</p>";
+  $("l-"+k).innerHTML=cartes(l)||"<p>Aucune annonce. Publiez la première.</p>";
  }catch(e){$("l-"+k).innerHTML=/Réservé/.test(e.message)?"<p><b>Réservé aux recruteurs abonnés (5 € par mois).</b> Les profils des chercheurs d’emploi sont visibles uniquement par les recruteurs.</p><button data-va=\"abonnement\">Voir les abonnements</button>":"<p>Chargement impossible. Rechargez la page.</p>"}
 }
+let minuteur;
+async function chercher(){
+ const z=$("l-profils");
+ try{
+  const l=await sb("chercher_profils",{p_q:$("q").value.trim()});
+  z.innerHTML=cartes(l)||"<p>Aucun profil trouvé pour cette recherche.</p>";
+ }catch(e){z.innerHTML=/Réservé/.test(e.message)?"<p><b>Réservé aux recruteurs.</b> Abonnez-vous (5 € par mois), ou publiez d’abord une offre dans Recruteurs pendant votre essai de 15 jours.</p><button data-va=\"abonnement\">Voir les abonnements</button> <button data-va=\"recruteurs\">Publier une offre</button>":"<p>"+x(e.message)+"</p>"}
+}
+async function telechargerCv(id){
+ const d=await sb("telecharger_cv",{p_id:id});
+ if(!d)return alert("Pas de CV pour ce profil.");
+ const a=document.createElement("a");a.href=d;a.download="CV.pdf";document.body.appendChild(a);a.click();a.remove();
+}
+function lireFichier(f){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)})}
 async function voir(id){
  const a=(await sb("voir",{p_id:id,p_appareil:moi}))[0],v=$("vue");
  if(!a)return alert("Cette annonce n’existe plus.");
  v.innerHTML=`<h2>${x(a.title)}</h2><div>${x(a.shop)}</div><div class="prix">${x(a.price)} €</div><p>${x(a.description)}</p>
  <div class="photos">${a.photos.map((p,i)=>`<div><img src="${x(p)}" alt="Photo ${i+1}">${a.mien?`<button class="rouge" data-retirer="${i+1}">Retirer</button>`:""}</div>`).join("")}</div>
+ ${a.a_cv?`<p><button data-cv="${a.id}">Télécharger le CV (PDF)</button></p>`:""}
  ${a.mien&&["boutiques","livreurs","services"].includes(a.section)?`<label>Ajouter des photos<input type="file" id="plus" accept="image/*" multiple></label>`:""}
  <p class="actions">${wa(a.whatsapp)}<button class="clair" data-lien="${a.id}">Copier le lien</button>${a.mien?`<button class="rouge" data-suppr>Supprimer l’annonce</button>`:""}<button id="fermer">Fermer</button></p>`;
  v.dataset.id=a.id;v.dataset.cat=a.section;v.dataset.nb=a.photos.length;
@@ -235,6 +257,11 @@ document.addEventListener("submit",async ev=>{
  try{
   const id=await sb("publier3",{p_appareil:moi,p_section:k,p_shop:f.shop.value,p_title:f.title.value,p_price:+f.price.value,p_desc:f.desc.value,p_wa:f.wa.value});
   try{await envoyer(id,fichiers)}catch(e){alert("Annonce publiée, mais une photo n’est pas passée. Ajoutez-la avec « Voir ».")}
+  const cv=f.cv&&f.cv.files[0];
+  if(cv){
+   if(cv.size>1572864)alert("Profil publié, mais le CV dépasse 1,5 Mo.");
+   else try{await sb("ajouter_cv",{p_appareil:moi,p_id:id,p_cv:await lireFichier(cv)})}catch(e){alert("Profil publié, mais le CV n’est pas passé : "+e.message)}
+  }
   f.reset();await liste(k);alert("Publication en ligne !");
  }catch(e){alert(e.message)}
  b.disabled=false;b.textContent=nom;
@@ -243,7 +270,9 @@ document.addEventListener("click",async ev=>{
  const b=ev.target.closest("button");if(!b)return;
  const d=b.dataset,v=$("vue");
  try{
-  if(d.va)aller(d.va);
+  if(d.va){aller(d.va);if(d.va==="profils")chercher()}
+  if(d.cv)await telechargerCv(d.cv);
+  if(b.id==="lancer")chercher();
   if(b.id==="moncompte")aller("compte");
   if(b.id==="sortir"){garder(null);compte();statut()}
   if(b.id==="google")location.href=URL_SB+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(location.href.split("#")[0]);
@@ -277,6 +306,7 @@ async function statut(){
  $("statut").textContent=actifs.length?"Abonné : "+actifs.map(a=>noms[a.section]).join(", "):essai>n?"Essai gratuit : "+Math.ceil((essai-n)/864e5)+" jours":"Essai terminé";
  $("verrou").style.display=actifs.length||essai>n?"none":"block";
 }
+document.addEventListener("input",e=>{if(e.target.id==="q"){clearTimeout(minuteur);minuteur=setTimeout(chercher,350)}});
 const retour=new URLSearchParams(location.hash.slice(1));
 async function demarrer(){
  if(retour.get("access_token")){
