@@ -85,11 +85,11 @@ dialog::backdrop{background:#1b1050cc}
 </header>
 <div class="tuiles" id="rubriques"><button data-va="boutiques"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/></svg>Boutiques</button><button data-va="livreurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M9 9H6"/></svg>Livreurs</button><button data-va="services"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 005 5l-9 9a2.1 2.1 0 01-3-3l9-9"/></svg>Bricolage</button><button data-va="chercheurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>Chercheurs d’emploi</button><button data-va="recruteurs"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3"/></svg>Recruteurs</button><button data-va="profils"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.7-3.5 3.200-5.500 6.500-5.500s5.800 2 6.500 5.500M16 11l5 0M16 15l5 0"/></svg>Voir les profils</button></div>
 <div class="vitrine" id="video"><h2>Comprendre le site en 35 secondes</h2>
-<div class="cadre"><video src="demo.mp4" controls playsinline preload="metadata" muted></video></div>
+<div class="cadre"><video src="demo.mp4" controls playsinline preload="metadata" onerror="this.closest('.cadre').style.display='none';this.closest('.vitrine').firstElementChild.style.display='none'"></video></div>
 <div class="etapes"><div class="carte"><b>1</b><h3>Créez votre compte</h3><p>E-mail ou Google, 15 jours gratuits.</p></div><div class="carte"><b>2</b><h3>Publiez votre annonce</h3><p>Photos, prix, WhatsApp et lien à partager.</p></div><div class="carte"><b>3</b><h3>Soyez contacté</h3><p>Les clients vous écrivent directement sur WhatsApp.</p></div></div>
 <h2>Des prix simples</h2>
-<div class="tarifs"><div class="tarif"><h3>Livreurs</h3><p class="gros">2 €</p><p>par mois</p></div><div class="tarif"><h3>Bricolage</h3><p class="gros">3 €</p><p>par mois</p></div><div class="tarif"><h3>Boutiques</h3><p class="gros">3,99 €</p><p>par mois</p></div><div class="tarif"><h3>Chercheurs d’emploi</h3><p class="gros">3,99 €</p><p>par mois</p></div><div class="tarif"><h3>Recruteurs</h3><p class="gros">5 €</p><p>par mois + profils</p></div></div>
-<p class="petit">15 jours gratuits pour tout le monde.</p></div>
+<div class="tarifs"><div class="tarif"><h3>Livreurs</h3><p class="gros">2 €</p><p>par mois</p></div><div class="tarif"><h3>Bricolage</h3><p class="gros">3 €</p><p>par mois</p></div><div class="tarif"><h3>Boutiques</h3><p class="gros">3,99 €</p><p>par mois</p></div><div class="tarif"><h3>Chercheurs d’emploi</h3><p class="gros">Gratuit</p><p>pour toujours</p></div><div class="tarif"><h3>Recruteurs</h3><p class="gros">5 €</p><p>par mois + profils</p></div></div>
+<p class="petit">Gratuit pour les chercheurs d’emploi. 15 jours gratuits pour les autres rubriques.</p></div>
 <nav></nav>
 <main>
 <section id="p-compte"><form id="compte">
@@ -119,14 +119,14 @@ dialog::backdrop{background:#1b1050cc}
 </form><div class="facture" id="apercu"></div></section>
 <section id="p-abonnement"><div class="boite">
 <h2>15 jours gratuits, puis :</h2>
-<p><b>Boutiques</b> 3,99 € par mois<br><b>Chercheurs d’emploi</b> 3,99 € par mois<br><b>Recruteurs</b> 5 € par mois (voient tous les profils)<br><b>Bricolage</b> 3 € par mois<br><b>Livreurs</b> 2 € par mois</p>
-<label>Votre rubrique<select id="rub"><option value="boutiques">Boutiques (3,99 €)</option><option value="chercheurs">Chercheurs d’emploi (3,99 €)</option><option value="recruteurs">Recruteurs (5 €)</option><option value="services">Bricolage (3 €)</option><option value="livreurs">Livreurs (2 €)</option></select></label>
+<p><b>Boutiques</b> 3,99 € par mois<br><b>Chercheurs d’emploi</b> gratuit<br><b>Recruteurs</b> 5 € par mois (voient tous les profils)<br><b>Bricolage</b> 3 € par mois<br><b>Livreurs</b> 2 € par mois</p>
+<label>Votre rubrique<select id="rub"><option value="boutiques">Boutiques (3,99 €)</option><option value="recruteurs">Recruteurs (5 €)</option><option value="services">Bricolage (3 €)</option><option value="livreurs">Livreurs (2 €)</option></select></label>
 <p><a class="btn wa" id="payer" target="_blank" href="#">Payer sur WhatsApp +32 465 33 28 04</a></p>
 <label>Votre clé d’accès<input id="cle" placeholder="VIP30-…"></label><p><button id="activer">Activer ma clé</button></p>
 </div></section>
 <section id="p-admin"><div class="boite">
 <h2>Espace propriétaire</h2>
-<label>Code secret<input id="code" type="password"></label><label>Rubrique de la clé<select id="rubcle"><option value="boutiques">Boutiques</option><option value="chercheurs">Chercheurs d’emploi</option><option value="recruteurs">Recruteurs</option><option value="services">Bricolage</option><option value="livreurs">Livreurs</option></select></label><p><button id="generer">Créer une clé de 30 jours</button></p>
+<label>Code secret<input id="code" type="password"></label><label>Rubrique de la clé<select id="rubcle"><option value="boutiques">Boutiques</option><option value="recruteurs">Recruteurs</option><option value="services">Bricolage</option><option value="livreurs">Livreurs</option></select></label><p><button id="generer">Créer une clé de 30 jours</button></p>
 <p class="prix" id="nouvelle"></p>
 </div></section>
 </main>
@@ -177,7 +177,7 @@ function aller(p){
  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("actif",b.dataset.va===p));
 }
 document.querySelector("nav").innerHTML=Object.entries({...Object.fromEntries(Object.entries(CATS).map(([k,v])=>[k,v[0]])),profils:"Profils (recruteurs)",factures:"Factures",abonnement:"Abonnement",admin:"Propriétaire"}).map(([k,n])=>`<button data-va="${k}">${n}</button>`).join("");
-$("pages").innerHTML=Object.entries(CATS).map(([k,c])=>`<section id="p-${k}"><h2>${c[0]}</h2>${k==="chercheurs"?"<p><b>3,99 € par mois après les 15 jours gratuits.</b> Seuls les recruteurs abonnés voient les profils ; vous voyez uniquement le vôtre.</p>":""}${k==="recruteurs"?"<p>5 € par mois : publiez vos offres et consultez tous les profils des chercheurs d’emploi.</p>":""}<p><button class="lienrub" data-rubrique="${k}">Copier le lien de cette rubrique</button></p><form data-cat="${k}">
+$("pages").innerHTML=Object.entries(CATS).map(([k,c])=>`<section id="p-${k}"><h2>${c[0]}</h2>${k==="chercheurs"?"<p><b>Gratuit pour les chercheurs d’emploi.</b> Seuls les recruteurs abonnés voient les profils ; vous voyez uniquement le vôtre.</p>":""}${k==="recruteurs"?"<p>5 € par mois : publiez vos offres et consultez tous les profils des chercheurs d’emploi.</p>":""}<p><button class="lienrub" data-rubrique="${k}">Copier le lien de cette rubrique</button></p><form data-cat="${k}">
 <label>${c[1]}<input name="shop" required maxlength="80"></label>
 <label>${c[2]}<input name="title" required maxlength="120"></label>
 <label>${c[3]}<input name="price" type="number" min="0" step="0.01" required></label>
@@ -191,7 +191,7 @@ function wa(n){
  if(c.startsWith("00"))c=c.slice(2);else if(c.startsWith("0"))c="32"+c.slice(1);
  return c?`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${c}">WhatsApp</a>`:"";
 }
-const PRIX={boutiques:"3,99",livreurs:"2",services:"3",recruteurs:"5",chercheurs:"3,99"};
+const PRIX={boutiques:"3,99",livreurs:"2",services:"3",recruteurs:"5",chercheurs:"0"};
 function lien_paiement(){
  const p=$("rub").value,t=encodeURIComponent("Bonjour, je veux payer "+PRIX[p]+" euros pour la rubrique "+p+".");
  $("payer").href="https://wa.me/32465332804?text="+t;
