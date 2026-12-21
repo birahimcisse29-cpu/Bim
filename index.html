@@ -69,7 +69,17 @@ dialog{width:min(640px,94vw);max-height:90vh;border:0;border-radius:18px;padding
 dialog::backdrop{background:#1b1050cc}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
 .photos img{width:100%;border-radius:10px;display:block}.photos button{width:100%;margin-top:4px;padding:6px}
+.filtres{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}.filtres input{margin:0}
+.fiche{position:relative}.fiche.avant{outline:3px solid var(--safran)}
+.ruban{position:absolute;top:10px;left:10px;z-index:1;background:var(--safran);color:var(--encre);font-weight:800;font-size:.8rem;padding:4px 10px;border-radius:20px}
+.badge{display:inline-block;background:var(--deg);color:#fff;font-weight:700;font-size:.75rem;padding:2px 9px;border-radius:20px}
+.lieu{color:#586079;font-size:.9rem}.note{color:#d97706;font-weight:700}.avis{padding:8px 0;border-top:1px solid #e3e7f5}.stats{background:#eef1ff;border-radius:10px;padding:8px 12px;font-weight:700}
 #verrou{display:none}
+#avis{display:none;border-top-color:var(--rouge)}
+body.bloque #avis{display:block}
+body.bloque .hero,body.bloque .tuiles,body.bloque .vitrine,body.bloque nav,body.bloque #pages{display:none!important}
+body.bloque main>section:not(#p-abonnement):not(#p-compte){display:none!important}
+body.bloque #p-abonnement{display:block!important}
 .facture{border:2px solid var(--encre);border-radius:12px;padding:18px;background:#fff}
 @media print{.barre,.hero,.tuiles,.vitrine,nav,form,.noprint,#verrou{display:none!important}body{background:#fff}}
 </style>
@@ -92,6 +102,7 @@ dialog::backdrop{background:#1b1050cc}
 <p class="petit">Gratuit pour les chercheurs d’emploi. 15 jours gratuits pour les autres rubriques.</p></div>
 <nav></nav>
 <main>
+<div id="avis" class="boite"><h3>Votre accès est terminé</h3><p>Vos annonces (<b id="avis-rub"></b>) sont masquées. Payez votre abonnement sur WhatsApp, puis entrez la clé reçue pour tout retrouver.</p></div>
 <section id="p-compte"><form id="compte">
 <h2>Mon compte</h2>
 <div id="deco"><button type="button" class="clair" id="google" hidden>Continuer avec Google</button>
@@ -128,8 +139,10 @@ dialog::backdrop{background:#1b1050cc}
 <h2>Espace propriétaire</h2>
 <label>Code secret<input id="code" type="password"></label><label>Rubrique de la clé<select id="rubcle"><option value="boutiques">Boutiques</option><option value="recruteurs">Recruteurs</option><option value="services">Bricolage</option><option value="livreurs">Livreurs</option></select></label><p><button id="generer">Créer une clé de 30 jours</button></p>
 <p class="prix" id="nouvelle"></p>
+<h3>Badge et mise en avant</h3><label>Lien de l’annonce<input id="lienbadge" placeholder="Collez le lien copié"></label><label><input type="checkbox" id="ver" style="width:auto"> Badge « Vérifié »</label><label>Mettre à la une (jours, 0 pour retirer)<input id="jours" type="number" min="0" value="0"></label><p><button id="badge">Appliquer</button></p>
 </div></section>
 </main>
+<datalist id="pays"><option>Belgique<option>France<option>Sénégal<option>Côte d’Ivoire<option>Mali<option>Guinée<option>Maroc<option>Cameroun<option>Luxembourg<option>Pays-Bas<option>Allemagne<option>Canada</datalist>
 <dialog id="vue"></dialog>
 <script>
 const URL_SB="https://ipnjyqeiwwspklvotsln.supabase.co",CLE="sb_publishable_2mB54bHgNt9QTOiPiAUjtQ_Qh9dl0tk";
@@ -182,26 +195,30 @@ $("pages").innerHTML=Object.entries(CATS).map(([k,c])=>`<section id="p-${k}"><h2
 <label>${c[2]}<input name="title" required maxlength="120"></label>
 <label>${c[3]}<input name="price" type="number" min="0" step="0.01" required></label>
 <label>Votre numéro WhatsApp<input name="wa" type="tel" required maxlength="30" placeholder="+32 4… ou +221 7…"></label>
+<label>Ville<input name="ville" maxlength="60" placeholder="Ex : Bruxelles, Dakar"></label>
+<label>Pays<input name="pays" list="pays" maxlength="60" placeholder="Ex : Belgique"></label>
 <label>${k==="chercheurs"?"Votre CV (parcours, compétences, expériences)":"Description"}<textarea name="desc" rows="${k==="chercheurs"?8:3}" maxlength="${k==="chercheurs"?5000:600}"></textarea></label>
 ${k==="chercheurs"?`<label>CV en PDF (facultatif, 1,5 Mo maximum)<input name="cv" type="file" accept="application/pdf"></label>`:""}
 ${["boutiques","livreurs","services"].includes(k)?`<label>Photos (10 maximum, sélectionnez-en plusieurs)<input name="photos" type="file" accept="image/*" multiple></label>`:""}
-<button>${c[4]}</button></form><div class="grille" id="l-${k}"></div></section>`).join("");
-function wa(n){
+<button>${c[4]}</button></form><div class="filtres"><input data-f="ville" data-k="${k}" placeholder="Filtrer par ville"><input data-f="pays" data-k="${k}" list="pays" placeholder="Filtrer par pays"></div><div class="grille" id="l-${k}"></div></section>`).join("");
+function wa(n,id){
  let c=String(n).replace(/\D/g,"");
  if(c.startsWith("00"))c=c.slice(2);else if(c.startsWith("0"))c="32"+c.slice(1);
- return c?`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${c}">WhatsApp</a>`:"";
+ return c?`<a class="btn wa" target="_blank" rel="noopener" data-clic="${id||""}" href="https://wa.me/${c}">WhatsApp</a>`:"";
 }
 const PRIX={boutiques:"3,99",livreurs:"2",services:"3",recruteurs:"5",chercheurs:"0"};
 function lien_paiement(){
  const p=$("rub").value,t=encodeURIComponent("Bonjour, je veux payer "+PRIX[p]+" euros pour la rubrique "+p+".");
  $("payer").href="https://wa.me/32465332804?text="+t;
 }
-function cartes(l){return l.map(a=>`<article class="fiche">${a.couverture?`<img class="couv" src="${x(a.couverture)}" alt="${x(a.title)}">`:""}
-  <h3>${x(a.title)}</h3><div>${x(a.shop)}</div><div class="prix">${x(a.price)} €</div>
-  <div class="actions">${wa(a.whatsapp)}<button data-voir="${a.id}">Voir ${a.nb>1?a.nb+" photos":""}</button><button class="clair" data-lien="${a.id}">Copier le lien</button></div></article>`).join("")}
+const etoiles=n=>n?"★".repeat(Math.round(n))+"☆".repeat(5-Math.round(n)):"";
+function cartes(l){return l.map(a=>`<article class="fiche${a.en_avant?" avant":""}">${a.en_avant?'<span class="ruban">À la une</span>':""}${a.couverture?`<img class="couv" src="${x(a.couverture)}" alt="${x(a.title)}">`:""}
+  <h3>${x(a.title)}</h3><div>${x(a.shop)}${a.verifie?' <span class="badge">✓ Vérifié</span>':""}</div>${a.ville||a.pays?`<div class="lieu">${x([a.ville,a.pays].filter(Boolean).join(", "))}</div>`:""}${a.nb_avis?`<div class="note">${etoiles(a.note_moy)} ${x(a.note_moy)} (${a.nb_avis})</div>`:""}<div class="prix">${x(a.price)} €</div>
+  <div class="actions">${wa(a.whatsapp,a.id)}<button data-voir="${a.id}">Voir ${a.nb>1?a.nb+" photos":""}</button><button class="clair" data-lien="${a.id}">Copier le lien</button></div></article>`).join("")}
 async function liste(k){
  try{
-  const l=await sb("lister3",{p_section:k});
+  const fv=document.querySelector(`[data-f="ville"][data-k="${k}"]`),fp=document.querySelector(`[data-f="pays"][data-k="${k}"]`);
+  const l=await sb("lister4",{p_section:k,p_ville:fv?fv.value:"",p_pays:fp?fp.value:""});
   $("l-"+k).innerHTML=cartes(l)||"<p>Aucune annonce. Publiez la première.</p>";
  }catch(e){$("l-"+k).innerHTML=/Réservé/.test(e.message)?"<p><b>Réservé aux recruteurs abonnés (5 € par mois).</b> Les profils des chercheurs d’emploi sont visibles uniquement par les recruteurs.</p><button data-va=\"abonnement\">Voir les abonnements</button>":"<p>Chargement impossible. Rechargez la page.</p>"}
 }
@@ -222,11 +239,16 @@ function lireFichier(f){return new Promise((ok,ko)=>{const r=new FileReader();r.
 async function voir(id){
  const a=(await sb("voir",{p_id:id,p_appareil:moi}))[0],v=$("vue");
  if(!a)return alert("Cette annonce n’existe plus.");
- v.innerHTML=`<h2>${x(a.title)}</h2><div>${x(a.shop)}</div><div class="prix">${x(a.price)} €</div><p>${x(a.description)}</p>
+ if(!a.mien)sb("compter_vue",{p_id:id}).catch(()=>{});
+ let avis=[];try{avis=await sb("lister_avis",{p_pub:id})}catch(e){}
+ v.innerHTML=`<h2>${x(a.title)}</h2><div>${x(a.shop)}</div><div class="prix">${x(a.price)} €</div>${a.verifie?'<span class="badge">✓ Vérifié</span>':""}${a.ville||a.pays?`<div class="lieu">${x([a.ville,a.pays].filter(Boolean).join(", "))}</div>`:""}${a.nb_avis?`<div class="note">${etoiles(a.note_moy)} ${x(a.note_moy)} (${a.nb_avis} avis)</div>`:""}
+ ${a.mien?`<p class="stats">${a.vues} vues · ${a.clics} clics WhatsApp</p>`:""}<p>${x(a.description)}</p>
  <div class="photos">${a.photos.map((p,i)=>`<div><img src="${x(p)}" alt="Photo ${i+1}">${a.mien?`<button class="rouge" data-retirer="${i+1}">Retirer</button>`:""}</div>`).join("")}</div>
  ${a.a_cv?`<p><button data-cv="${a.id}">Télécharger le CV (PDF)</button></p>`:""}
  ${a.mien&&["boutiques","livreurs","services"].includes(a.section)?`<label>Ajouter des photos<input type="file" id="plus" accept="image/*" multiple></label>`:""}
- <p class="actions">${wa(a.whatsapp)}<button class="clair" data-lien="${a.id}">Copier le lien</button>${a.mien?`<button class="rouge" data-suppr>Supprimer l’annonce</button>`:""}<button id="fermer">Fermer</button></p>`;
+ <h3>Avis</h3>${avis.map(m=>`<div class="avis"><span class="note">${etoiles(m.note)}</span> ${x(m.texte)}</div>`).join("")||"<p>Aucun avis pour l’instant.</p>"}
+ ${ses&&!a.mien?`<label>Votre note<select id="note"><option value="5">5 ★★★★★</option><option value="4">4 ★★★★</option><option value="3">3 ★★★</option><option value="2">2 ★★</option><option value="1">1 ★</option></select></label><label>Votre avis<textarea id="avis-txt" rows="2" maxlength="500"></textarea></label><p><button data-noter>Publier mon avis</button></p>`:!a.mien?"<p>Connectez-vous pour laisser un avis.</p>":""}
+ <p class="actions">${wa(a.whatsapp,a.id)}<button class="clair" data-lien="${a.id}">Copier le lien</button>${a.mien?`<button class="rouge" data-suppr>Supprimer l’annonce</button>`:""}<button id="fermer">Fermer</button></p>`;
  v.dataset.id=a.id;v.dataset.cat=a.section;v.dataset.nb=a.photos.length;
  if(!v.open)v.showModal();
 }
@@ -255,7 +277,7 @@ document.addEventListener("submit",async ev=>{
  if(fichiers.length>10)return alert("10 photos maximum.");
  b.disabled=true;b.textContent="Publication…";
  try{
-  const id=await sb("publier3",{p_appareil:moi,p_section:k,p_shop:f.shop.value,p_title:f.title.value,p_price:+f.price.value,p_desc:f.desc.value,p_wa:f.wa.value});
+  const id=await sb("publier4",{p_appareil:moi,p_section:k,p_shop:f.shop.value,p_title:f.title.value,p_price:+f.price.value,p_desc:f.desc.value,p_wa:f.wa.value,p_ville:f.ville.value,p_pays:f.pays.value});
   try{await envoyer(id,fichiers)}catch(e){alert("Annonce publiée, mais une photo n’est pas passée. Ajoutez-la avec « Voir ».")}
   const cv=f.cv&&f.cv.files[0];
   if(cv){
@@ -267,6 +289,7 @@ document.addEventListener("submit",async ev=>{
  b.disabled=false;b.textContent=nom;
 });
 document.addEventListener("click",async ev=>{
+ const w=ev.target.closest("a[data-clic]");if(w&&w.dataset.clic)sb("compter_clic",{p_id:w.dataset.clic}).catch(()=>{});
  const b=ev.target.closest("button");if(!b)return;
  const d=b.dataset,v=$("vue");
  try{
@@ -283,6 +306,8 @@ document.addEventListener("click",async ev=>{
   if(d.retirer){await sb("retirer_photo",{p_appareil:moi,p_id:v.dataset.id,p_rang:+d.retirer});await voir(v.dataset.id);liste(v.dataset.cat)}
   if("suppr" in d&&confirm("Supprimer cette annonce ?")){await sb("supprimer3",{p_appareil:moi,p_id:v.dataset.id});v.close();liste(v.dataset.cat)}
   if(b.id==="activer"&&exiger()){await sb("activer_cle2",{p_cle:$("cle").value,p_appareil:moi});alert("Clé activée pour 30 jours !");statut()}
+  if("noter" in d){await sb("noter",{p_pub:v.dataset.id,p_note:+$("note").value,p_texte:$("avis-txt").value});await voir(v.dataset.id);liste(v.dataset.cat)}
+  if(b.id==="badge"){const m=$("lienbadge").value.match(/[0-9a-f]{8}-[0-9a-f-]{27}/i);if(!m)return alert("Collez le lien de l’annonce.");await sb("admin_badge",{p_secret:$("code").value,p_id:m[0],p_verifie:$("ver").checked,p_jours:+$("jours").value||0});alert("Badge mis à jour.")}
   if(b.id==="generer")$("nouvelle").textContent=await sb("generer_cle2",{p_secret:$("code").value,p_section:$("rubcle").value});
  }catch(e){alert(e.message)}
 });
@@ -299,14 +324,20 @@ function facture(){
 }
 $("fact").addEventListener("input",facture);
 async function statut(){
- if(!ses){$("statut").textContent="15 jours gratuits";$("verrou").style.display="none";return}
+ if(!ses){$("statut").textContent="15 jours gratuits";$("verrou").style.display="none";document.body.classList.remove("bloque");return}
  const debut=Date.parse(ses.user.created_at)||Date.now(),essai=debut+15*864e5,n=Date.now();
  let actifs=[];try{actifs=await sb("statut_acces2",{p_appareil:moi})}catch(e){}
  const noms={chercheurs:"Chercheurs d’emploi",boutiques:"Boutiques",livreurs:"Livreurs",services:"Bricolage",recruteurs:"Recruteurs"};
  $("statut").textContent=actifs.length?"Abonné : "+actifs.map(a=>noms[a.section]).join(", "):essai>n?"Essai gratuit : "+Math.ceil((essai-n)/864e5)+" jours":"Essai terminé";
- $("verrou").style.display=actifs.length||essai>n?"none":"block";
+ $("verrou").style.display="none";
+ let bl=[];try{bl=await sb("sections_bloquees",{})||[]}catch(e){}
+ const avant=document.body.classList.contains("bloque");
+ document.body.classList.toggle("bloque",bl.length>0);
+ if(bl.length){$("avis-rub").textContent=bl.map(k=>noms[k]).join(", ");$("rub").value=bl[0];lien_paiement();aller("abonnement")}
+ else if(avant)aller("boutiques");
 }
-document.addEventListener("input",e=>{if(e.target.id==="q"){clearTimeout(minuteur);minuteur=setTimeout(chercher,350)}});
+document.addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.f){clearTimeout(minuteur);const k=e.target.dataset.k;minuteur=setTimeout(()=>liste(k),350)}
+ if(e.target.id==="q"){clearTimeout(minuteur);minuteur=setTimeout(chercher,350)}});
 const retour=new URLSearchParams(location.hash.slice(1));
 async function demarrer(){
  if(retour.get("access_token")){
